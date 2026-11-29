@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f1e6">
   <meta name="description" content="Turn a synth patch into a playable sampled instrument with Syphon for Mac. Capture named patches, velocity layers and round robins, then loop and map the samples.">
   <title>Syphon — Sample any patch</title>
-  <link rel="icon" type="image/png" href="%BASE_URL%art/favicon.png">
+  <!-- include favicons -->
   <link rel="preload" href="./assets/fonts/henrietta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./shared/base.css">
   <link rel="stylesheet" href="./booklet.css">
@@ -22,7 +22,10 @@
           <p>Turn a favourite synth patch into a playable sampled instrument, down to the soft notes, the mod wheel and the way it sustains.</p>
           <!-- include action -->
         </div>
-        <div class="cover-object"><img src="%BASE_URL%art/syphon-light.webp" width="640" height="640" alt="Syphon’s light app icon, an S-shaped glass tube filled with amber." fetchpriority="high"></div>
+        <picture class="cover-object">
+          <source media="(prefers-color-scheme: dark)" srcset="%BASE_URL%art/syphon-app-dark.webp">
+          <img src="%BASE_URL%art/syphon-app-light.webp" width="640" height="640" alt="Syphon’s app icon, an S-shaped glass tube filled with amber." fetchpriority="high">
+        </picture>
       </div>
       <section class="sources" aria-labelledby="sources-title">
         <h2 id="sources-title">What’s on your desk?</h2>

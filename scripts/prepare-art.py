@@ -12,20 +12,52 @@ loops = {'Plugin': ('plugin-swirl', 415), 'MIDI-Device': ('midi-swirl', 332),
          'Audio-File': ('audio-swirl', 382)}
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--artwork', type=Path, default=site.parent / 'sample-syphon/artwork')
-parser.add_argument('--icon', choices=loops, action='append', help='refresh just this source (repeatable)')
+parser.add_argument('--icon-document', type=Path, default=site.parent / 'sample-syphon/App/AppIcon.icon',
+                    help='Icon Composer document for the website app icons and favicons')
+selection = parser.add_mutually_exclusive_group()
+selection.add_argument('--brand-only', action='store_true', help='refresh the app icons and favicons only')
+selection.add_argument('--icon', choices=loops, action='append', help='refresh just this source (repeatable)')
 parser.add_argument('--frames', type=Path, help='reuse a light Frames directory rendered for the native app')
 parser.add_argument('--audio-frames', type=Path, help='reuse the light Audio File frames rendered for the app')
 args = parser.parse_args()
 artwork = args.artwork
-public = site / 'public'
-(public / 'art').mkdir(exist_ok=True)
+art = site / 'public' / 'art'
+art.mkdir(parents=True, exist_ok=True)
 
-if not args.icon:
-    image = Image.open(artwork / 'syphon-final/Syphon-Light-1024.png').convert('RGBA')
-    image = image.crop(image.getchannel('A').getbbox())
-    image.thumbnail((640, 640), Image.Resampling.LANCZOS)
-    image.save(public / 'art/syphon-light.webp', quality=94, method=6)
-    image.resize((64, 64), Image.Resampling.LANCZOS).save(public / 'art/favicon.png')
+
+def export_brand(document):
+    developer = Path(os.environ.get('DEVELOPER_DIR', '/Applications/Xcode.app/Contents/Developer'))
+    if developer.suffix == '.app':
+        developer /= 'Contents/Developer'
+    ictool = developer.parent / 'Applications/Icon Composer.app/Contents/Executables/ictool'
+    if not ictool.is_file():
+        parser.error('Icon Composer is required. Set DEVELOPER_DIR to an Xcode installation with Icon Composer.')
+    if not (document / 'icon.json').is_file():
+        parser.error(f'Icon Composer document not found: {document}')
+
+    with TemporaryDirectory(prefix='.syphon-app-icons-', dir=art) as work:
+        staging = Path(work)
+        exports = []
+        for appearance, rendition in [('light', 'Default'), ('dark', 'Dark')]:
+            render = staging / f'{appearance}.png'
+            subprocess.run([
+                str(ictool), str(document.resolve()), '--export-image', '--output-file', str(render),
+                '--platform', 'macOS', '--rendition', rendition, '--width', '1024', '--height', '1024',
+                '--scale', '1', '--design-generation', '27',
+            ], check=True)
+            with Image.open(render) as source:
+                image = source.convert('RGBA')
+                profile = source.info.get('icc_profile')
+            # Keep the full square so each appearance retains its system mask and artwork spacing.
+            display = staging / f'syphon-app-{appearance}.webp'
+            favicon = staging / f'favicon-{appearance}.png'
+            image.resize((640, 640), Image.Resampling.LANCZOS).save(
+                display, quality=94, method=6, icc_profile=profile)
+            image.resize((64, 64), Image.Resampling.LANCZOS).save(
+                favicon, icc_profile=profile)
+            exports.extend((display, favicon))
+        for export in exports:
+            export.replace(art / export.name)
 
 
 def export_loop(folder, stem, max_width):
@@ -48,7 +80,7 @@ def export_loop(folder, stem, max_width):
     alpha = frames[0].getchannel('A')
     if any(ImageChops.difference(alpha, frame.getchannel('A')).getbbox() for frame in frames[1:]):
         raise ValueError(f'{stem} needs a changing alpha mask')
-    target = public / 'art' / stem
+    target = art / stem
     frames[0].save(target.with_suffix('.webp'), quality=94, method=6)
     inside = alpha.point(lambda value: 255 if value else 0)
     video = bytearray()
@@ -65,6 +97,11 @@ def export_loop(folder, stem, max_width):
         '-movflags', '+faststart', str(target.with_suffix('.mp4')),
     ], input=video, check=True)
 
+
+if not args.icon:
+    export_brand(args.icon_document)
+if args.brand_only:
+    raise SystemExit(0)
 
 light_edition = artwork / 'workflow-light-concepts-2026-11-18'
 sources = args.icon or list(loops)

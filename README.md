@@ -24,7 +24,9 @@ Set `VITE_DOWNLOAD_URL` as a repository Actions variable when a direct Mac downl
 
 ## Refresh the artwork
 
-The site builds from the checked-in WebP images and silent MP4s. To refresh the icons, put Blender and FFmpeg with libx264 on your path. The script renders the light-edition scenes from the sibling `sample-syphon/` app checkout with the same Blender recipe as the native app. Each glass vessel holds its own amber current. The MIDI cable’s current follows its curved bore. Each WebP poster supplies the silhouette for its video. To reuse native light frames, pass `--frames /path/to/light/Frames`. To refresh individual sources, pass `--icon Plugin`, `--icon MIDI-Device` or `--icon Audio-File`. The option is repeatable.
+The site builds from the checked-in WebP images, PNG favicons and silent MP4s. Run `uv run --with pillow python scripts/prepare-art.py --brand-only` to refresh just the app icons and favicons. This uses Icon Composer from Xcode 27 or later to export the macOS Default and Dark renditions of `../sample-syphon/App/AppIcon.icon`. Set `DEVELOPER_DIR` for an alternate Xcode installation, or pass `--icon-document` to use the same document from another checkout.
+
+To refresh the animated source icons, put Blender and FFmpeg with libx264 on your path. The script renders the light-edition scenes from the sibling `sample-syphon/` app checkout with the same Blender recipe as the native app. Each glass vessel holds its own amber current. The MIDI cable’s current follows its curved bore. Each WebP poster supplies the silhouette for its video. To reuse native light frames, pass `--frames /path/to/light/Frames`. To refresh individual sources, pass `--icon Plugin`, `--icon MIDI-Device` or `--icon Audio-File`. The option is repeatable.
 
 The variations and preset picker screenshots came from the running app. The loop screenshot shows its Output section with a processed Dexed C4 take. The originals live in the app checkout’s `build/site-features/` directory. Use `--artwork` and `--workspace` to point the respective scripts at other copies of their sources.
 

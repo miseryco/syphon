@@ -2,7 +2,7 @@
 
 ## Booklet
 
-Upright VC Henrietta, brown ink, warm paper and amber from the glass. The cover pairs the light app icon with the headline. The app and Audio File icons use the upright approved renders. The source objects share a surface and cast small directional shadows. On phones each caption sits beside its object. The feature spreads alternate text and native app details on desktop and follow a single reading order on phones.
+Upright VC Henrietta, brown ink, warm paper and amber from the glass. The cover pairs the app icon with the headline. The cover, download page and favicons use the Mac icon’s Default and Dark appearances to match the visitor’s system setting. The app and Audio File icons use the upright approved renders. The source objects share a surface and cast small directional shadows. On phones each caption sits beside its object. The feature spreads alternate text and native app details on desktop and follow a single reading order on phones.
 
 ## Interaction
 
