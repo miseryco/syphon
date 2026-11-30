@@ -51,6 +51,7 @@ dialog button:focus-visible { outline-offset: -2px; }
 .availability { color: #302921; background: #f6f1e6; }
 .availability main { width: min(33rem, 88vw); margin: max(4rem, 13vh) auto; }
 .availability h1 { font-size: clamp(2.5rem, 7vw, 3.8rem); line-height: 1.1; margin: 1.5rem 0; letter-spacing: -.03em; }
+.availability h2 { margin-top: 1.65rem; font-size: 1.35rem; font-weight: 600; }
 .availability p { margin: 1rem 0; }
 .availability nav { display: flex; gap: 1.4rem; border-top: 1px solid #c4b6a3; padding-top: 1rem; margin-top: 2rem; flex-wrap: wrap; }
 .availability a { display: inline-flex; align-items: center; min-height: 44px; }

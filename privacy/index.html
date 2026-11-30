@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f1e6">
-  <meta name="description" content="How Syphon handles recordings, MIDI, plug-in permissions, saved presets and unfinished captures on your Mac.">
+  <meta name="description" content="How Syphon handles recordings, permissions and saved work on Mac, iPhone and iPad, and how direct Mac licensing works.">
   <title>Privacy policy — Syphon</title>
   <!-- include favicons -->
   <link rel="preload" href="../assets/fonts/henrietta.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,8 +22,8 @@
     <main id="main" tabindex="-1">
       <header class="document-hero">
         <h1>Privacy policy</h1>
-        <p>Syphon captures and processes sound on your Mac. The app works without an account and includes no ads, tracking or usage analytics.</p>
-        <time datetime="2026-11-20">Updated November 20, 2026</time>
+        <p>Syphon captures and processes sound on your Mac, iPhone or iPad. The app includes no ads, tracking or usage analytics.</p>
+        <time datetime="2026-11-30">Updated November 30, 2026</time>
       </header>
       <section class="document-section" id="recordings" aria-labelledby="recordings-title">
         <h2 id="recordings-title">Your recordings and exports</h2>
@@ -31,17 +31,27 @@
       </section>
       <section class="document-section" id="permissions" aria-labelledby="permissions-title">
         <h2 id="permissions-title">MIDI and audio input</h2>
-        <p>In <strong>MIDI Device</strong> mode, Syphon sends notes and controller messages to the MIDI destination you select. It requests macOS <strong>Microphone</strong> permission to record the audio input you select, including inputs on USB interfaces. Plug-in capture and audio-file processing work without this permission. You can change it in <strong>System Settings → Privacy &amp; Security → Microphone</strong>.</p>
+        <div>
+          <p>In <strong>MIDI Device</strong> mode, Syphon sends notes and controller messages to the MIDI destination you select. It requests <strong>Microphone</strong> permission to record the audio input you select, including inputs on USB interfaces. Plug-in capture and audio-file processing work without this permission. You can change access under <strong>Privacy &amp; Security → Microphone</strong> in System Settings on Mac or Settings on iPhone and iPad.</p>
+          <p>On iPhone and iPad, Syphon can request Bluetooth access when you pair a Bluetooth MIDI instrument.</p>
+        </div>
       </section>
       <section class="document-section" id="plugins" aria-labelledby="plugins-title">
         <h2 id="plugins-title">Plug-ins and their libraries</h2>
-        <p>Syphon scans installed instruments and loads the AU or VST3 you choose in a helper process on your Mac. An instrument may need its own presets or sample libraries. macOS can ask on Syphon’s behalf for access to Documents, Downloads or an external or network drive. Any account, licensing or online service a third-party plug-in uses is covered by its developer’s privacy policy.</p>
+        <p>Syphon scans installed instruments. On Mac, it loads the Audio Unit or VST3 you choose in a helper process. On iPhone and iPad, it hosts the AUv3 extension you choose. An instrument may need its own presets or sample libraries. On Mac, macOS can ask on Syphon’s behalf for access to Documents, Downloads or an external or network drive. Any account, licensing or online service a third-party plug-in uses is covered by its developer’s privacy policy.</p>
       </section>
       <section class="document-section" id="storage" aria-labelledby="storage-title">
         <h2 id="storage-title">What Syphon saves</h2>
         <div>
-          <p>Syphon stores app preferences on your Mac. Its plug-in scan cache, saved presets and temporary runs live in <code>~/Library/Application Support/Syphon/</code>. A preset can remember note ranges, routing, the output folder and supported plug-in settings. It contains no audio recordings or sample libraries. You can delete individual presets in <strong>Settings → Presets</strong>.</p>
-          <p>While capturing, Syphon keeps temporary audio, source settings, file paths and a record of completed takes. After a full export, <strong>Done</strong> clears that run’s working files. You can resume or discard an interrupted or partially exported run in <a href="%BASE_URL%support/#unfinished-runs">Unfinished Runs</a>.</p>
+          <p>Syphon saves preferences, presets and temporary runs on your device. The direct Mac edition stores presets and runs under <code>~/Library/Application Support/Syphon/</code>. The App Store editions keep them in the app’s private storage. A <code>.syphon</code> preset can remember note ranges, routing, the output folder and supported plug-in settings. It contains no audio recordings or sample libraries. You can delete individual presets in <strong>Settings → Presets</strong>.</p>
+          <p>The App Store editions keep a local copy of an imported audio file so Syphon can process it and recover unfinished work. While capturing, Syphon keeps temporary audio, source settings, file paths and a record of completed takes. After a full export, <strong>Done</strong> clears that run’s working files. You can resume or discard an interrupted or partially exported run in <a href="%BASE_URL%support/#unfinished-runs">Unfinished Runs</a>.</p>
+        </div>
+      </section>
+      <section class="document-section" id="licensing" aria-labelledby="licensing-title">
+        <h2 id="licensing-title">Direct Mac licensing</h2>
+        <div>
+          <p>Polar handles purchases and licensing for the direct Mac edition. When you activate Syphon, the app sends your license key and your Mac’s name to Polar. For periodic license checks and deactivation, it sends the key and the activation ID. Syphon stores the license receipt in the Mac’s Keychain.</p>
+          <p>For how Polar handles purchase and licensing data, see <a href="https://polar.sh/legal/privacy-policy">Polar’s privacy policy</a>.</p>
         </div>
       </section>
       <section class="document-section" id="website" aria-labelledby="website-title">

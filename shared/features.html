@@ -3,32 +3,32 @@
     <div class="feature-text">
       <h2 id="features" tabindex="-1">Capture variations</h2>
       <dl class="feature-list">
-        <div><dt>Velocity layers</dt><dd>Pick the keys and playing strengths. Syphon maps the notes and velocities between them.</dd></div>
+        <div><dt>Velocity layers</dt><dd>Choose the keys and how hard to play them. Enter the velocities by hand or let Syphon space the layers evenly.</dd></div>
         <div><dt>MIDI CC</dt><dd>Record the same keys at several mod-wheel or filter settings. Each setting gets its own instrument.</dd></div>
-        <div><dt>Round robin</dt><dd>Record 2–16 takes per note and velocity. Repeated notes can cycle through the takes in order or pick one at random.</dd></div>
+        <div><dt>Round robin</dt><dd>Capture up to 16 takes of each note and velocity. In SFZ and Decent Sampler, repeated notes can cycle through them or pick one at random.</dd></div>
       </dl>
     </div>
     <figure class="capture">
-      <a href="%BASE_URL%capture/variations-window.webp" data-open="lightbox" data-title="Capture variations" data-focus-x="0.30" data-focus-y="0.51" aria-label="View the full capture variations screenshot">
-        <img class="window" src="%BASE_URL%capture/variations.webp" width="1228" height="494" loading="lazy" alt="Syphon’s Variations panel set to velocities 56 and 108, modulation 0 and 96, presets 17 and 23, and two round robins.">
+      <a href="%BASE_URL%capture/variations-window.webp" data-open="lightbox" data-title="Capture variations" data-focus-x="0.46" data-focus-y="0.53" aria-label="View the full capture variations screenshot">
+        <img class="window" src="%BASE_URL%capture/variations.webp" width="1408" height="565" loading="lazy" alt="C4 selected on the Mac keyboard, with four velocities entered under Variations.">
       </a>
-      <figcaption>C3, C4 and C5 at two velocities, two mod-wheel settings, two patches and two rounds made 48&nbsp;samples.</figcaption>
+      <figcaption>One C4, played at velocities 32, 64, 96 and 127. The four recordings become layers of the same SFZ instrument.</figcaption>
     </figure>
   </section>
   <section class="feature patches" aria-labelledby="patches-title">
     <div class="feature-text">
       <h2 id="patches-title">Keep the patch names</h2>
       <dl class="feature-list">
-        <div><dt>Software synths</dt><dd>Choose patches by name from your AU or VST3’s preset list, or sample them all in one run. Exported samples and instruments use the synth’s own patch names.</dd></div>
-        <div><dt>MIDI hardware</dt><dd>Step through channels, banks and program changes. Enter your hardware patch names once for the whole run.</dd></div>
-        <div><dt>Long captures</dt><dd>Render plug-ins offline or in real time. If a run is interrupted, Syphon can resume with just the missing takes.</dd></div>
+        <div><dt>Software synths</dt><dd>When a plug-in offers a preset list, search it by name. Pick a few sounds or capture the whole list. Syphon uses those names for the samples and instruments.</dd></div>
+        <div><dt>MIDI hardware</dt><dd>Pair each program with its bank in the Patches editor. Name sounds one at a time or paste a whole bank of names in capture order.</dd></div>
+        <div><dt>Pick up where you left off</dt><dd>Save your routing, patch list and capture settings in a .syphon preset. If a run is interrupted, resume with the missing takes.</dd></div>
       </dl>
     </div>
     <figure class="capture">
-      <a href="%BASE_URL%capture/patches-window.webp" data-open="lightbox" data-title="Named plug-in presets" data-focus-x="0.76" data-focus-y="0.68" aria-label="View the full preset picker screenshot">
-        <img class="window" src="%BASE_URL%capture/patches.webp" width="610" height="450" loading="lazy" alt="Dexed’s preset list in Syphon, with ARP 2600 and CASCADE 21 checked.">
+      <a href="%BASE_URL%capture/patches-window.webp" data-open="lightbox" data-title="MIDI patches" data-focus-x="0.79" data-focus-y="0.51" aria-label="View the full MIDI patches screenshot">
+        <img class="window" src="%BASE_URL%capture/patches.webp" width="646" height="1090" loading="lazy" alt="MIDI Patches editor with two banks of programs and names including Photon, Photopia and Pearl.">
       </a>
-      <figcaption>Two Dexed patches at two mod-wheel settings made four SFZs, including <samp>Dexed_CASCADE 21_cc1-096.sfz</samp>.</figcaption>
+      <figcaption>This TENORI-ON patch list spans two banks. Photon, Photopia and Pearl keep their names in the export.</figcaption>
     </figure>
   </section>
   <section class="feature loops" aria-labelledby="loops-title">
@@ -42,11 +42,32 @@
       </dl>
     </div>
     <figure class="capture">
-      <a href="%BASE_URL%capture/loop-window.webp" data-open="lightbox" data-title="Loop and release editor" data-focus-x="0.34" data-focus-y="0.56" aria-label="View the full loop editor screenshot">
-        <img class="window" src="%BASE_URL%capture/loop.webp" width="1050" height="596" loading="lazy" alt="Syphon’s region editor showing the attack and a 2.41-second Seam loop on a Dexed C4 waveform.">
+      <a href="%BASE_URL%capture/loop-window.webp" data-open="lightbox" data-title="Loop and release editor" data-focus-x="0.54" data-focus-y="0.44" aria-label="View the full loop editor screenshot">
+        <img class="window" src="%BASE_URL%capture/loop.webp" width="1408" height="648" loading="lazy" alt="A waveform in Automatic mode with an amber sustain region, loop handles and a separate release marker.">
       </a>
-      <figcaption>Automatic found a 2.41-second Seam loop on C4. Drag the handles to trim the take or move its loop and release points.</figcaption>
+      <figcaption>The amber region repeats while the key is held. Drag either handle to change the loop, or move the release marker to choose what plays at note-off.</figcaption>
     </figure>
+  </section>
+  <section class="feature touch" aria-labelledby="touch-title">
+    <div class="feature-text">
+      <h2 id="touch-title">Sample by touch</h2>
+      <p>On iPhone, pick notes one octave at a time. On iPad, place two fingers on the keyboard to set the ends of a range.</p>
+      <p>Load an AUv3 instrument or bring in a recording from Files. When the set is ready, open it in Files or share it with another app.</p>
+    </div>
+    <div class="touch-captures">
+      <figure class="capture">
+        <a href="%BASE_URL%capture/iphone-window.webp" data-open="lightbox" data-title="Notes on iPhone" data-focus-x="0.50" data-focus-y="0.45" aria-label="View the iPhone Notes screenshot">
+          <img class="window" src="%BASE_URL%capture/iphone.webp" width="460" height="1000" loading="lazy" alt="The iPhone Notes tab shows a C2–C5 range, octave pads, note hold and velocity controls.">
+        </a>
+        <figcaption>iPhone simulator</figcaption>
+      </figure>
+      <figure class="capture">
+        <a href="%BASE_URL%capture/ipad-window.webp" data-open="lightbox" data-title="Resampling on iPad" data-focus-x="0.50" data-focus-y="0.38" aria-label="View the iPad resampling screenshot">
+          <img class="window" src="%BASE_URL%capture/ipad.webp" width="689" height="1000" loading="lazy" alt="On iPad, a C4 audio file, the C2–C5 keyboard range and WAV output share one screen.">
+        </a>
+        <figcaption>iPad simulator</figcaption>
+      </figure>
+    </div>
   </section>
   <section class="finishing" aria-labelledby="finishing-title">
     <h2 id="finishing-title">Pitch, trim and export</h2>

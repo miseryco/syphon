@@ -1,6 +1,6 @@
 # Syphon
 
-The website for Syphon, a Mac app that turns a synth patch into a playable sampled instrument. [misery.co/syphon](https://misery.co/syphon/)
+The website for Syphon, a sampling app for Mac, iPhone and iPad. [misery.co/syphon](https://misery.co/syphon/)
 
 ## Run locally
 
@@ -20,7 +20,7 @@ Run `npm run build` and `npm run preview` to serve the production build on local
 
 A push to `main` in `miseryco/syphon` triggers GitHub Actions. The Pages workflow decrypts `assets/fonts/fonts.tar.gpg` with the repository secret `FONT_ARCHIVE_PASSPHRASE`, builds with Vite, and uploads `dist/`. The archive contains the Henrietta webfont subset. Git ignores the local WOFF2 file. The organization’s Pages domain supplies the project URL.
 
-Set `VITE_DOWNLOAD_URL` as a repository Actions variable when a direct Mac download is ready. Both download buttons lead to the availability page while it is empty. The default mount point is `/syphon/`. Use `VITE_BASE_PATH` for a different mount point. Local builds read both settings from `.env.local`.
+Set `VITE_DOWNLOAD_URL` as a repository Actions variable when a direct Mac download is ready. The availability page shows the Mac link when configured and the release notice otherwise. The default mount point is `/syphon/`. Use `VITE_BASE_PATH` for a different mount point. Local builds read both settings from `.env.local`.
 
 ## Refresh the artwork
 
@@ -28,7 +28,7 @@ The site builds from the checked-in WebP images, PNG favicons and silent MP4s. R
 
 To refresh the animated source icons, put Blender and FFmpeg with libx264 on your path. The script renders the light-edition scenes from the sibling `sample-syphon/` app checkout with the same Blender recipe as the native app. Each glass vessel holds its own amber current. The MIDI cable’s current follows its curved bore. Each WebP poster supplies the silhouette for its video. To reuse native light frames, pass `--frames /path/to/light/Frames`. To refresh individual sources, pass `--icon Plugin`, `--icon MIDI-Device` or `--icon Audio-File`. The option is repeatable.
 
-The variations and preset picker screenshots came from the running app. The loop screenshot shows its Output section with a processed Dexed C4 take. The originals live in the app checkout’s `build/site-features/` directory. Use `--artwork` and `--workspace` to point the respective scripts at other copies of their sources.
+The November 30 Mac captures are in the app checkout’s `build/store-screenshots/selected/raw/`. The light iPhone and iPad simulator captures are in `build/light-selections/`. The capture script generates both the inline images and their full-size lightbox views. Pass `--workspace /path/to/build` to use another copy of that build directory.
 
 ```sh
 uv run --with pillow python scripts/prepare-art.py

@@ -1,10 +1,3 @@
-const downloadDestination = import.meta.env.VITE_DOWNLOAD_URL?.trim()
-if (downloadDestination) {
-  const siteRoot = new URL(import.meta.env.BASE_URL, location.origin)
-  const downloadURL = new URL(downloadDestination, siteRoot).href
-  for (const action of document.querySelectorAll('[data-get]')) action.href = downloadURL
-}
-
 // Move the keyboard reading position with an in-page jump and keep the fragment shareable.
 for (const link of document.querySelectorAll('a[href^="#"]')) {
   link.addEventListener('click', event => {

@@ -2,12 +2,12 @@
 
 ## Product and audience
 
-Syphon turns synth patches into playable sampled instruments for musicians using an Apple silicon or Intel Mac running macOS 14 or later. Sources include AU and VST3 instruments, MIDI hardware with an audio return, and imported audio. It writes WAV and AIFF samples and maps instruments for SFZ and Decent Sampler.
+Syphon turns synth patches into playable sampled instruments on Mac (Apple silicon or Intel, macOS 14+), iPhone and iPad (iOS or iPadOS 17+). Sources include installed plug-ins (Audio Units and VST3 on Mac, AUv3 on mobile), MIDI hardware with an audio return, and imported audio. It writes WAV and AIFF samples and maps instruments for SFZ and Decent Sampler.
 
 ## Evidence
 
-The local Vite page uses the approved artwork and screenshots of variations, named presets and the loop editor. One Dexed AU run captured three notes at two velocities, two CC1 settings, two patches and two rounds. The result was 48 WAVs and four SFZ instruments. A separate held C4 from Dexed illustrates a 2.41-second Seam loop. The page also describes the three audio-file pitch modes and set-wide normalization.
+The Mac screenshots show four velocity layers at C4, the TENORI-ON MIDI patch list and the sustain loop editor. The iPhone and iPad screenshots are simulator captures of note selection and audio-file resampling.
 
 ## Action
 
-“Get Syphon for Mac” points to a local availability notice until a direct download URL is configured. The intended base is /syphon/. The user chose the Henrietta booklet design.
+“Check availability” leads to the platform requirements and release status. A configured direct download URL adds a Mac link to that page. The intended base is /syphon/. The user chose the Henrietta booklet design.
