@@ -21,7 +21,7 @@
 .booklet .features-link { font-family: system-ui, -apple-system, sans-serif; }
 .cover { display: grid; grid-template-columns: 1.22fr 1fr; align-items: center; column-gap: 3%; padding: clamp(2.5rem, 4vw, 3.8rem) 5% clamp(2.6rem, 3.8vw, 3.8rem) 0; }
 .cover-type { max-width: 35rem; }
-.cover h1 { font-size: clamp(4.6rem, 7.8vw, 6rem); line-height: .97; letter-spacing: -.038em; }
+.cover h1 { font-size: clamp(2.65rem, 5.6vw, 4.5rem); line-height: .97; letter-spacing: -.038em; }
 .cover h1 span { display: block; }
 .cover p { max-width: 24em; margin: 1.25rem 0 1.35rem; font-size: clamp(1.2rem, 1.75vw, 1.45rem); line-height: 1.35; text-wrap: pretty; }
 .booklet .get-syphon { border-radius: 5px; font-family: system-ui, -apple-system, sans-serif; font-size: .95rem; color: #fff8ed; background: #352c23; }
@@ -66,7 +66,7 @@
 @media (max-width: 760px) {
   .sheet { width: 89%; }
   .cover { grid-template-columns: 1.4fr 1fr; padding-right: 0; }
-  .cover h1 { font-size: clamp(3.7rem, 9vw, 4.7rem); }
+  .cover h1 { font-size: clamp(2.25rem, 6.1vw, 2.9rem); }
   .cover-object { width: 81%; }
   .tabletop { gap: 4%; padding: 0; }
   .object-space { height: 124px; }
@@ -78,7 +78,7 @@
   .wordmark { font-size: 1.82rem; }
   .cover { grid-template-columns: minmax(0, 1fr) 29%; column-gap: 3%; align-items: start; padding: 2.25rem 0 2.25rem; }
   .cover-type { display: contents; }
-  .cover h1 { grid-column: 1; grid-row: 1; align-self: center; font-size: clamp(2.85rem, 10.8vw, 4.1rem); line-height: .98; }
+  .cover h1 { grid-column: 1; grid-row: 1; align-self: center; font-size: clamp(1.55rem, 7.75vw, 3rem); line-height: .98; }
   .cover-object { grid-column: 2; grid-row: 1; width: 94%; align-self: center; margin-right: 5%; }
   .cover p { grid-column: 1/-1; margin: 1.25rem 0 1rem; max-width: 25em; font-size: 1.19rem; }
   .cover .get-syphon { grid-column: 1/-1; }

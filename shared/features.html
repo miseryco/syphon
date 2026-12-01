@@ -1,26 +1,26 @@
 <div class="features">
   <section class="feature variations" aria-labelledby="features">
     <div class="feature-text">
-      <h2 id="features" tabindex="-1">Capture variations</h2>
+      <h2 id="features" tabindex="-1">Sample each note with multiple variations</h2>
       <dl class="feature-list">
-        <div><dt>Velocity layers</dt><dd>Choose the keys and how hard to play them. Enter the velocities by hand or let Syphon space the layers evenly.</dd></div>
+        <div><dt>Velocity layers</dt><dd>Choose several velocities for each note. Enter them by hand or let Syphon space them evenly.</dd></div>
         <div><dt>MIDI CC</dt><dd>Record the same keys at several mod-wheel or filter settings. Each setting gets its own instrument.</dd></div>
         <div><dt>Round robin</dt><dd>Capture up to 16 takes of each note and velocity. In SFZ and Decent Sampler, repeated notes can cycle through them or pick one at random.</dd></div>
       </dl>
     </div>
     <figure class="capture">
-      <a href="%BASE_URL%capture/variations-window.webp" data-open="lightbox" data-title="Capture variations" data-focus-x="0.46" data-focus-y="0.53" aria-label="View the full capture variations screenshot">
+      <a href="%BASE_URL%capture/variations-window.webp" data-open="lightbox" data-title="Velocity layers" data-focus-x="0.46" data-focus-y="0.53" aria-label="View the full velocity layers screenshot">
         <img class="window" src="%BASE_URL%capture/variations.webp" width="1408" height="565" loading="lazy" alt="C4 selected on the Mac keyboard, with four velocities entered under Variations.">
       </a>
-      <figcaption>One C4, played at velocities 32, 64, 96 and 127. The four recordings become layers of the same SFZ instrument.</figcaption>
+      <figcaption>Four velocity layers in one SFZ instrument. C4 was played at velocities 32, 64, 96, and 127.</figcaption>
     </figure>
   </section>
   <section class="feature patches" aria-labelledby="patches-title">
     <div class="feature-text">
-      <h2 id="patches-title">Keep the patch names</h2>
+      <h2 id="patches-title">Record a bank of presets in one pass</h2>
       <dl class="feature-list">
-        <div><dt>Software synths</dt><dd>When a plug-in offers a preset list, search it by name. Pick a few sounds or capture the whole list. Syphon uses those names for the samples and instruments.</dd></div>
-        <div><dt>MIDI hardware</dt><dd>Pair each program with its bank in the Patches editor. Name sounds one at a time or paste a whole bank of names in capture order.</dd></div>
+        <div><dt>Software synths</dt><dd>When a plug-in offers a preset list, choose sounds by name or capture the whole list. Syphon switches patches as it goes and uses their names for the samples and instruments.</dd></div>
+        <div><dt>MIDI hardware</dt><dd>Enter bank and program numbers in the Patches editor. Name sounds one at a time or paste a whole bank of names in capture order.</dd></div>
         <div><dt>Pick up where you left off</dt><dd>Save your routing, patch list and capture settings in a .syphon preset. If a run is interrupted, resume with the missing takes.</dd></div>
       </dl>
     </div>
@@ -33,12 +33,12 @@
   </section>
   <section class="feature loops" aria-labelledby="loops-title">
     <div class="feature-text">
-      <h2 id="loops-title">Loop and sustain</h2>
-      <p>Keep the attack and release you recorded. Let Automatic find a loop, or choose how Syphon makes the join.</p>
+      <h2 id="loops-title">Hold a note beyond the length of the sample</h2>
+      <p>Turn on sustain loops and Syphon looks for a loop in each take while keeping the recorded attack and release. Automatic tries Seam, Crossfade, and Spectral in order.</p>
       <dl class="feature-list">
-        <div><dt>Seam</dt><dd>Finds a natural repeat in a steady tone.</dd></div>
-        <div><dt>Crossfade</dt><dd>Blends the end back into the start for moving pads and strings.</dd></div>
-        <div><dt>Spectral</dt><dd>Rebuilds a repeating sustain from the spectrum of a noisy or chorused sound.</dd></div>
+        <div><dt>Seam</dt><dd>Joins two points where the sound already repeats naturally.</dd></div>
+        <div><dt>Crossfade</dt><dd>Blends the end of the loop into its start to smooth the transition.</dd></div>
+        <div><dt>Spectral</dt><dd>Rebuilds the sustain as a repeating texture for noisy or chorused sounds.</dd></div>
       </dl>
     </div>
     <figure class="capture">
@@ -72,9 +72,9 @@
   <section class="finishing" aria-labelledby="finishing-title">
     <h2 id="finishing-title">Pitch, trim and export</h2>
     <dl class="finish-list">
-      <div><dt>Pitch a recording</dt><dd>Modern holds the duration. Varispeed changes speed and pitch together. Retro uses adjustable 10–200 ms grains.</dd></div>
-      <div><dt>Prepare the set</dt><dd>Trim silence, add fades and normalize the whole set together so the soft notes stay soft.</dd></div>
-      <div><dt>Export an instrument</dt><dd>Write WAV or AIFF with loop markers, or a mapped SFZ or Decent Sampler instrument with velocity layers, round robins and releases.</dd></div>
+      <div><dt>Pitch a recording</dt><dd>Modern shifts pitch while preserving duration. Varispeed changes pitch and speed together like tape. Retro shifts pitch in adjustable grains while preserving duration.</dd></div>
+      <div><dt>Prepare the set</dt><dd>Trim silence, add fades, and normalize the set together to preserve the level differences between layers.</dd></div>
+      <div><dt>Export an instrument</dt><dd>Write WAV or AIFF with loop markers, or let Syphon map the key ranges, velocity layers, and round robins for SFZ or Decent Sampler.</dd></div>
     </dl>
   </section>
 </div>
