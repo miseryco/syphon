@@ -47,7 +47,7 @@ function openCapture(opener) {
   fullImage.alt = opener.querySelector('img').alt
   fullImage.src = opener.href
   imageTitle.textContent = opener.dataset.title
-  imageCaption.textContent = figure.querySelector('figcaption').textContent
+  imageCaption.textContent = figure.querySelector('figcaption')?.textContent ?? fullImage.alt
   focusPoint = { x: Number(opener.dataset.focusX), y: Number(opener.dataset.focusY) }
   setZoom(false)
 }

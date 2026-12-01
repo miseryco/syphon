@@ -1,72 +1,183 @@
 <div class="features">
-  <section class="feature variations" aria-labelledby="features">
-    <div class="feature-text">
-      <h2 id="features" tabindex="-1">Sample each note with multiple variations</h2>
-      <dl class="feature-list">
-        <div><dt>Velocity layers</dt><dd>An electric piano patch can grow brighter as you play harder. Recording it at several velocities keeps that change in tone.</dd></div>
-        <div><dt>MIDI controllers</dt><dd>If the mod wheel adds vibrato, you can capture a straight version and a version with vibrato in the same run.</dd></div>
-        <div><dt>Round robin</dt><dd>A repeated snare hit can cycle through different recordings. Capture up to 16 takes per note and velocity.</dd></div>
-      </dl>
-    </div>
-    <figure class="capture">
-      <a href="%BASE_URL%capture/variations-window.webp" data-open="lightbox" data-title="Velocity layers" data-focus-x="0.46" data-focus-y="0.53" aria-label="View the full velocity layers screenshot">
-        <img class="window" src="%BASE_URL%capture/variations.webp" width="1408" height="565" loading="lazy" alt="C4 selected on the Mac keyboard, with four velocities entered under Variations.">
-      </a>
-      <figcaption>These four recordings of C4 share one key in the finished SFZ. How hard you play selects the layer.</figcaption>
-    </figure>
-  </section>
-  <section class="feature patches" aria-labelledby="patches-title">
-    <div class="feature-text">
-      <h2 id="patches-title">Record a bank of presets in one pass</h2>
-      <p>Pick your favorites from a plug-in’s preset list, or sample a bank from a hardware synth that responds to MIDI program changes. Syphon switches patches as it records and can export a playable instrument for each one.</p>
-      <p>If you stop halfway through a bank, keep the finished takes and pick up where you left off.</p>
-    </div>
-    <figure class="capture">
-      <a href="%BASE_URL%capture/patches-window.webp" data-open="lightbox" data-title="MIDI patches" data-focus-x="0.79" data-focus-y="0.51" aria-label="View the full MIDI patches screenshot">
-        <img class="window" src="%BASE_URL%capture/patches.webp" width="646" height="1090" loading="lazy" alt="The MIDI Patches editor shows two banks and a name field for each program.">
-      </a>
-      <figcaption>Patches keep their names in the export.</figcaption>
-    </figure>
-  </section>
-  <section class="feature loops" aria-labelledby="loops-title">
-    <div class="feature-text">
-      <h2 id="loops-title">Hold a note beyond the length of the sample</h2>
-      <p>A sustain loop repeats part of a sample while you hold a key. Syphon can find the loop for you and keep the original attack and release.</p>
-      <p>A steady organ tone may already have a natural repeat. For a slowly shifting string pad, a crossfade can smooth the join. A spectral loop can sustain a noisy or chorused sound.</p>
-    </div>
-    <figure class="capture">
-      <a href="%BASE_URL%capture/loop-window.webp" data-open="lightbox" data-title="Loop and release editor" data-focus-x="0.54" data-focus-y="0.44" aria-label="View the full loop editor screenshot">
-        <img class="window" src="%BASE_URL%capture/loop.webp" width="1408" height="648" loading="lazy" alt="A waveform with an amber sustain region between two handles and a separate release marker.">
-      </a>
-      <figcaption>The amber region repeats. The tail plays when you lift the key.</figcaption>
-    </figure>
-  </section>
-  <section class="feature touch" aria-labelledby="touch-title">
-    <div class="feature-text">
-      <h2 id="touch-title">Bring an iPad synth into a desktop session</h2>
-      <p>Sample an AUv3 patch on your iPhone or iPad. You can play the exported instrument in Decent Sampler or an SFZ player on your computer, even if the original synth only runs on iOS.</p>
-    </div>
-    <div class="touch-captures">
-      <figure class="capture">
-        <a href="%BASE_URL%capture/iphone-window.webp" data-open="lightbox" data-title="Notes on iPhone" data-focus-x="0.50" data-focus-y="0.45" aria-label="View the iPhone Notes screenshot">
-          <img class="window" src="%BASE_URL%capture/iphone.webp" width="460" height="1000" loading="lazy" alt="The iPhone Notes tab shows a C2–C5 range, octave pads, note hold and velocity controls.">
-        </a>
-        <figcaption>iPhone simulator</figcaption>
-      </figure>
-      <figure class="capture">
-        <a href="%BASE_URL%capture/ipad-window.webp" data-open="lightbox" data-title="Resampling on iPad" data-focus-x="0.50" data-focus-y="0.38" aria-label="View the iPad resampling screenshot">
-          <img class="window" src="%BASE_URL%capture/ipad.webp" width="689" height="1000" loading="lazy" alt="On iPad, a C4 audio file, the C2–C5 keyboard range and WAV output share one screen.">
-        </a>
-        <figcaption>iPad simulator</figcaption>
-      </figure>
-    </div>
-  </section>
-  <section class="finishing" aria-labelledby="finishing-title">
-    <h2 id="finishing-title">Use the samples on their own or as an instrument</h2>
-    <dl class="finish-list">
-      <div><dt>WAV and AIFF</dt><dd>Drop a single hit into a track or build a kit in your sampler. Each take has its own audio file, with any loop points saved inside.</dd></div>
-      <div><dt>SFZ and Decent Sampler</dt><dd>Open a finished instrument with the key ranges, velocity layers, and round robins already mapped.</dd></div>
-      <div><dt>Levels across the set</dt><dd>Trim silence, add fades, and normalize the set together to preserve the level differences between layers.</dd></div>
-    </dl>
-  </section>
+	<section class="feature variations" aria-labelledby="features">
+		<div class="feature-text">
+			<h2 id="features" tabindex="-1">Sample each note with multiple variations</h2>
+			<dl class="feature-list">
+				<div>
+					<dt>Velocity layers</dt>
+					<dd>
+						An electric piano patch can grow brighter as you play harder. Recording it at several velocities
+						keeps that change in tone.
+					</dd>
+				</div>
+				<div>
+					<dt>MIDI controllers</dt>
+					<dd>Capture the same patch at several mod-wheel settings in one run.</dd>
+				</div>
+				<div>
+					<dt>Round robin</dt>
+					<dd>Capture up to 16 takes per note and velocity.</dd>
+				</div>
+			</dl>
+		</div>
+		<figure class="capture">
+			<a
+				href="%BASE_URL%capture/variations-window.webp"
+				data-open="lightbox"
+				data-title="Velocity layers"
+				data-focus-x="0.46"
+				data-focus-y="0.53"
+				aria-label="View the full velocity layers screenshot"
+			>
+				<img
+					class="window"
+					src="%BASE_URL%capture/variations.webp"
+					width="1408"
+					height="565"
+					loading="lazy"
+					alt="C4 selected on the Mac keyboard, with four velocities entered under Variations."
+				/>
+			</a>
+			<figcaption>
+				These four recordings of C4 share one key in the finished SFZ. How hard you play selects the layer.
+			</figcaption>
+		</figure>
+	</section>
+	<section class="feature patches" aria-labelledby="patches-title">
+		<div class="feature-text">
+			<h2 id="patches-title">Record a bank of presets in one pass</h2>
+			<p>
+				Pick your favorites from a plug-in’s preset list, or sample a bank from a hardware synth that responds
+				to MIDI program changes. Syphon switches patches as it records and can export a playable instrument for
+				each one.
+			</p>
+			<p>If you stop halfway through a bank, keep the finished takes and pick up where you left off.</p>
+		</div>
+		<figure class="capture">
+			<a
+				href="%BASE_URL%capture/patches-window.webp"
+				data-open="lightbox"
+				data-title="MIDI patches"
+				data-focus-x="0.79"
+				data-focus-y="0.51"
+				aria-label="View the full MIDI patches screenshot"
+			>
+				<img
+					class="window"
+					src="%BASE_URL%capture/patches.webp"
+					width="646"
+					height="1090"
+					loading="lazy"
+					alt="The MIDI Patches editor shows two banks and a name field for each program."
+				/>
+			</a>
+			<figcaption>Patches keep their names in the export.</figcaption>
+		</figure>
+	</section>
+	<section class="feature loops" aria-labelledby="loops-title">
+		<div class="feature-text">
+			<h2 id="loops-title">Hold a note beyond the length of the sample</h2>
+			<p>
+				A sustain loop repeats part of a sample while you hold a key. Syphon can find the loop for you and keep
+				the original attack and release.
+			</p>
+			<p>
+				Try different automatic loop methods to find the one that sounds best for your sample.
+			</p>
+		</div>
+		<figure class="capture">
+			<a
+				href="%BASE_URL%capture/loop-window.webp"
+				data-open="lightbox"
+				data-title="Loop and release editor"
+				data-focus-x="0.54"
+				data-focus-y="0.44"
+				aria-label="View the full loop editor screenshot"
+			>
+				<img
+					class="window"
+					src="%BASE_URL%capture/loop.webp"
+					width="1408"
+					height="648"
+					loading="lazy"
+					alt="A waveform with an amber sustain region between two handles and a separate release marker."
+				/>
+			</a>
+			<figcaption>The amber region repeats. The tail plays when you lift the key.</figcaption>
+		</figure>
+	</section>
+	<section class="feature touch" aria-labelledby="touch-title">
+		<div class="feature-text">
+			<h2 id="touch-title">Bring an iPad synth to a desktop session</h2>
+			<p>
+				Sample an AUv3 patch on your iPhone or iPad. You can play the exported instrument in Decent Sampler or
+				an SFZ player on your computer, even if the original synth only runs on iOS.
+			</p>
+		</div>
+		<div class="touch-captures">
+			<figure class="capture">
+				<a
+					href="%BASE_URL%capture/iphone-window.webp"
+					data-open="lightbox"
+					data-title="Notes on iPhone"
+					data-focus-x="0.50"
+					data-focus-y="0.45"
+					aria-label="View the iPhone Notes screenshot"
+				>
+					<img
+						class="window"
+						src="%BASE_URL%capture/iphone.webp"
+						width="460"
+						height="1000"
+						loading="lazy"
+						alt="The iPhone Notes tab shows a C2–C5 range, octave pads, note hold and velocity controls."
+					/>
+				</a>
+			</figure>
+			<figure class="capture">
+				<a
+					href="%BASE_URL%capture/ipad-window.webp"
+					data-open="lightbox"
+					data-title="Resampling on iPad"
+					data-focus-x="0.50"
+					data-focus-y="0.38"
+					aria-label="View the iPad resampling screenshot"
+				>
+					<img
+						class="window"
+						src="%BASE_URL%capture/ipad.webp"
+						width="689"
+						height="1000"
+						loading="lazy"
+						alt="On iPad, a C4 audio file, the C2–C5 keyboard range and WAV output share one screen."
+					/>
+				</a>
+			</figure>
+		</div>
+	</section>
+	<section class="finishing" aria-labelledby="finishing-title">
+		<h2 id="finishing-title">Use the samples on their own or as an instrument</h2>
+		<dl class="finish-list">
+			<div>
+				<dt>WAV and AIFF</dt>
+				<dd>
+					Drop a single hit into a track or build a kit in your sampler. Each take has its own audio file,
+					with any loop points saved inside.
+				</dd>
+			</div>
+			<div>
+				<dt>SFZ and Decent Sampler</dt>
+				<dd>
+					Open a finished instrument with the key ranges, velocity layers, and round robins already mapped.
+				</dd>
+			</div>
+			<div>
+				<dt>Levels across the set</dt>
+				<dd>
+					Trim silence, add fades, and normalize the set together to preserve the level differences between
+					layers.
+				</dd>
+			</div>
+		</dl>
+	</section>
 </div>

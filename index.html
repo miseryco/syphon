@@ -1,71 +1,128 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f1e6">
-  <meta name="description" content="Turn your synth patches and recordings into instruments for SFZ or Decent Sampler. Record whole banks with velocity layers and loop sustained sounds on Mac, iPhone and iPad.">
-  <title>Syphon • Automatic Sampler for Mac, iPhone and iPad</title>
-  <!-- include favicons -->
-  <link rel="preload" href="./assets/fonts/henrietta.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./shared/base.css">
-  <link rel="stylesheet" href="./booklet.css">
-  <script type="module" src="./shared/page.js"></script>
-</head>
-<body class="booklet">
-  <a href="#main" class="skip">Skip to content</a>
-  <div class="sheet">
-    <main id="main" tabindex="-1">
-      <div class="cover">
-        <div class="cover-type">
-          <h1>Sample any <span>patch</span></h1>
-          <p>Choose your notes and presets, then press Generate. Syphon records every variation, trims the silence, and maps your synth patches across the keyboard.</p>
-          <!-- include action -->
-        </div>
-        <picture class="cover-object">
-          <source media="(prefers-color-scheme: dark)" srcset="%BASE_URL%art/syphon-app-dark.webp">
-          <img src="%BASE_URL%art/syphon-app-light.webp" width="640" height="640" alt="Syphon’s app icon, an S-shaped glass tube filled with amber." fetchpriority="high">
-        </picture>
-      </div>
-      <section class="sources" aria-labelledby="sources-title">
-        <h2 id="sources-title">What’s on your desk?</h2>
-        <div class="tabletop">
-          <figure class="specimen plugin">
-            <div class="object-space">
-              <div class="source-art">
-                <img src="%BASE_URL%art/plugin-swirl.webp?v=2" width="416" height="220" alt="A silver plug-in panel with two glass tubes of amber.">
-                <video data-loop="%BASE_URL%art/plugin-swirl.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
-              </div>
-            </div>
-            <figcaption><h3>Plugin</h3><p>Load an Audio Unit or VST3 on Mac, or an AUv3 on iPhone or iPad.</p></figcaption>
-          </figure>
-          <figure class="specimen midi">
-            <div class="object-space">
-              <div class="source-art">
-                <img src="%BASE_URL%art/midi-swirl.webp?v=2" width="332" height="312" alt="A coiled amber MIDI cable with a five-pin plug.">
-                <video data-loop="%BASE_URL%art/midi-swirl.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
-              </div>
-            </div>
-            <figcaption><h3>MIDI Device</h3><p>Syphon plays your synth over MIDI and records its sound.</p></figcaption>
-          </figure>
-          <figure class="specimen audio-file">
-            <div class="object-space">
-              <div class="source-art">
-                <img src="%BASE_URL%art/audio-swirl.webp" width="382" height="262" alt="Seven clear capsules filled with amber, arranged as a waveform.">
-                <video data-loop="%BASE_URL%art/audio-swirl.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-              </div>
-            </div>
-            <figcaption><h3>Audio File</h3><p>Play one recording across the keys. Keep its original length or change pitch and speed together like tape.</p></figcaption>
-          </figure>
-        </div>
-      </section>
-      <!-- include features -->
-      <div class="closing-action">
-        <!-- include action -->
-      </div>
-    </main>
-    <!-- include footer -->
-  </div>
-  <!-- include dialogs -->
-</body>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f6f1e6" />
+		<meta
+			name="description"
+			content="Turn your synth patches and recordings into instruments for SFZ or Decent Sampler. Record whole banks with velocity layers and loop sustained sounds on Mac, iPhone and iPad."
+		/>
+		<title>Syphon • Automatic Sampler for Mac, iPhone and iPad</title>
+		<!-- include favicons -->
+		<link rel="preload" href="./assets/fonts/henrietta.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="./shared/base.css" />
+		<link rel="stylesheet" href="./booklet.css" />
+		<script type="module" src="./shared/page.js"></script>
+	</head>
+	<body class="booklet">
+		<a href="#main" class="skip">Skip to content</a>
+		<div class="sheet">
+			<main id="main" tabindex="-1">
+				<div class="cover">
+					<div class="cover-type">
+						<h1>Sample any <span>patch</span></h1>
+						<p>
+							Choose your notes and presets, then press Generate. Syphon records every variation, trims
+							the silence, and maps your synth patches across the keyboard.
+						</p>
+						<!-- include action -->
+					</div>
+					<picture class="cover-object">
+						<source media="(prefers-color-scheme: dark)" srcset="%BASE_URL%art/syphon-app-dark.webp" />
+						<img
+							src="%BASE_URL%art/syphon-app-light.webp"
+							width="640"
+							height="640"
+							alt="Syphon’s app icon, an S-shaped glass tube filled with amber."
+							fetchpriority="high"
+						/>
+					</picture>
+				</div>
+				<section class="sources" aria-labelledby="sources-title">
+					<h2 id="sources-title">What’s on your desk?</h2>
+					<div class="tabletop">
+						<figure class="specimen plugin">
+							<div class="object-space">
+								<div class="source-art">
+									<img
+										src="%BASE_URL%art/plugin-swirl.webp?v=2"
+										width="416"
+										height="220"
+										alt="A silver plug-in panel with two glass tubes of amber."
+									/>
+									<video
+										data-loop="%BASE_URL%art/plugin-swirl.mp4?v=2"
+										muted
+										loop
+										playsinline
+										preload="none"
+										aria-hidden="true"
+									></video>
+								</div>
+							</div>
+							<figcaption>
+								<h3>Plugin</h3>
+								<p>Load an Audio Unit or VST3 on Mac, or an AUv3 on iPhone or iPad.</p>
+							</figcaption>
+						</figure>
+						<figure class="specimen midi">
+							<div class="object-space">
+								<div class="source-art">
+									<img
+										src="%BASE_URL%art/midi-swirl.webp?v=2"
+										width="332"
+										height="312"
+										alt="A coiled amber MIDI cable with a five-pin plug."
+									/>
+									<video
+										data-loop="%BASE_URL%art/midi-swirl.mp4?v=2"
+										muted
+										loop
+										playsinline
+										preload="none"
+										aria-hidden="true"
+									></video>
+								</div>
+							</div>
+							<figcaption>
+								<h3>MIDI Device</h3>
+								<p>Syphon plays your synth over MIDI and records its sound.</p>
+							</figcaption>
+						</figure>
+						<figure class="specimen audio-file">
+							<div class="object-space">
+								<div class="source-art">
+									<img
+										src="%BASE_URL%art/audio-swirl.webp"
+										width="382"
+										height="262"
+										alt="Seven clear capsules filled with amber, arranged as a waveform."
+									/>
+									<video
+										data-loop="%BASE_URL%art/audio-swirl.mp4"
+										muted
+										loop
+										playsinline
+										preload="none"
+										aria-hidden="true"
+									></video>
+								</div>
+							</div>
+							<figcaption>
+								<h3>Audio File</h3>
+								<p>Re-pitch audio recordings with your choice of algorithm.</p>
+							</figcaption>
+						</figure>
+					</div>
+				</section>
+				<!-- include features -->
+				<div class="closing-action">
+					<!-- include action -->
+				</div>
+			</main>
+			<!-- include footer -->
+		</div>
+		<!-- include dialogs -->
+	</body>
 </html>
