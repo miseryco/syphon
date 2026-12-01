@@ -30,6 +30,8 @@ To refresh the animated source icons, put Blender and FFmpeg with libx264 on you
 
 The November 30 Mac captures are in the app checkout’s `build/store-screenshots/selected/raw/`. The light iPhone and iPad simulator captures are in `build/light-selections/`. The capture script generates the inline Mac images and the full-size lightbox views for all three platforms. The inline iPhone and iPad images come from transparent Mockuuups Studio exports saved as `public/capture/iphone-device.webp` and `public/capture/ipad-device.webp`. Pass `--workspace /path/to/build` to use another copy of the app’s build directory.
 
+The iPad Pro frame takes a 1668 × 2388 image. For this 1668 × 2420 capture, remove 32 blank rows starting at y=1920 before importing it into Mockuuups Studio. This preserves the status bar and the space below Generate.
+
 ```sh
 uv run --with pillow python scripts/prepare-art.py
 uv run --with pillow python scripts/prepare-captures.py
