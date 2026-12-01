@@ -6,7 +6,7 @@ Syphon turns synth patches into playable sampled instruments on Mac (Apple silic
 
 ## Marketing language
 
-Keep the booklet aligned with the Mac App Store copy. Lead with “Take your favorite synth patches with you.” Follow with the Generate workflow: Syphon records every variation, trims the silence, and maps the patches across the keyboard.
+Keep the booklet aligned with the Mac App Store copy. Lead with “Take your favorite synth patches with you” and follow with the Generate workflow: Syphon records every variation, trims the silence, and maps the patches across the keyboard.
 
 Use “Sample each note with multiple variations” to introduce velocity layers, MIDI CC, and round robins. Describe normalization as preserving the level differences between layers. Use “Record a bank of presets in one pass” for the capture workflow, and “Hold a note beyond the length of the sample” for sustain loops.
 
