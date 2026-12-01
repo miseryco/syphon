@@ -28,7 +28,7 @@ The site builds from the checked-in WebP images, PNG favicons and silent MP4s. R
 
 To refresh the animated source icons, put Blender and FFmpeg with libx264 on your path. The script renders the light-edition scenes from the sibling `sample-syphon/` app checkout with the same Blender recipe as the native app. Each glass vessel holds its own amber current. The MIDI cable’s current follows its curved bore. Each WebP poster supplies the silhouette for its video. To reuse native light frames, pass `--frames /path/to/light/Frames`. To refresh individual sources, pass `--icon Plugin`, `--icon MIDI-Device` or `--icon Audio-File`. The option is repeatable.
 
-The November 30 Mac captures are in the app checkout’s `build/store-screenshots/selected/raw/`. The light iPhone and iPad simulator captures are in `build/light-selections/`. The capture script generates both the inline images and their full-size lightbox views. Pass `--workspace /path/to/build` to use another copy of that build directory.
+The November 30 Mac captures are in the app checkout’s `build/store-screenshots/selected/raw/`. The light iPhone and iPad simulator captures are in `build/light-selections/`. The capture script generates the inline Mac images and the full-size lightbox views for all three platforms. The inline iPhone and iPad images come from transparent Mockuuups Studio exports saved as `public/capture/iphone-device.webp` and `public/capture/ipad-device.webp`. Pass `--workspace /path/to/build` to use another copy of the app’s build directory.
 
 ```sh
 uv run --with pillow python scripts/prepare-art.py

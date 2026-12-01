@@ -57,7 +57,8 @@
 .booklet .patches { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .booklet .patches .feature-text { grid-column: 2; grid-row: 1; }
 .booklet .patches .capture { grid-column: 1; grid-row: 1; max-width: 17.5rem; justify-self: center; }
-.touch-captures { display: grid; grid-template-columns: 460fr 689fr; align-items: start; gap: 5%; width: 100%; max-width: 31rem; justify-self: center; }
+.touch-captures { display: grid; grid-template-columns: 28fr 72fr; align-items: end; gap: 5%; width: 100%; max-width: 31rem; justify-self: center; }
+.touch-captures img { width: 100%; height: auto; }
 .booklet .finishing { border-top: 1px solid var(--ink); padding: 2.3rem 1.5% 2.7rem; }
 .booklet .finishing h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
 .booklet .finish-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%; margin-top: 1.45rem; }

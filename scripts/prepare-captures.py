@@ -31,5 +31,3 @@ mobile = [
 for name, path in mobile:
     with Image.open(path) as image:
         image.save(output / f'{name}-window.webp', lossless=True, method=6)
-        image.thumbnail((800, 1000), Image.Resampling.LANCZOS)
-        image.save(output / f'{name}.webp', quality=90, method=6)
