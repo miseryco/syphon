@@ -29,7 +29,7 @@ export default defineConfig(({ mode }) => {
               const link = url.origin === 'https://site.invalid' ? url.pathname + url.search + url.hash : url.href
               const href = link.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
               html = html.replace(/<p data-mac-download>.*?<\/p>/, () =>
-                `<p>To use Syphon, you’ll need the license key from your Polar purchase email.</p>
+                `<p>You’ll need the license key in your Polar purchase email.</p>
                  <p data-mac-download><a href="${href}">Download Syphon for Mac</a></p>
                  <p>Open the disk image, drag Syphon into Applications, then launch Syphon and enter your key.</p>`)
             }
