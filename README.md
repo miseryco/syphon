@@ -20,7 +20,9 @@ Run `npm run build` and `npm run preview` to serve the production build on local
 
 A push to `main` in `miseryco/syphon` triggers GitHub Actions. The Pages workflow decrypts `assets/fonts/fonts.tar.gpg` with the repository secret `FONT_ARCHIVE_PASSPHRASE`, builds with Vite, and uploads `dist/`. The archive contains the Henrietta webfont subset. Git ignores the local WOFF2 file. The organization’s Pages domain supplies the project URL.
 
-Set `VITE_DOWNLOAD_URL` as a repository Actions variable when a direct Mac download is ready. The availability page shows the Mac link when configured and the release notice otherwise. The default mount point is `/syphon/`. Use `VITE_BASE_PATH` for a different mount point. Local builds read both settings from `.env.local`.
+At release, upload the signed, versioned DMG as a release asset in `miseryco/syphon`, then copy the matching signed `appcast.xml` from the app’s release staging directory to `public/appcast.xml`. Preserve the feed bytes. The build uses Python 3 to read its highest stable Mac build and renders the same DMG URL in the download page. Sparkle reads the published feed at `https://misery.co/syphon/appcast.xml`. Future releases use the same sequence.
+
+Without a feed the page shows the prerelease notice. An existing `VITE_DOWNLOAD_URL` can supply a fallback link until the first feed ships. The default mount point is `/syphon/`. Use `VITE_BASE_PATH` for a different mount point. Local builds read both settings from `.env.local`.
 
 ## Refresh the artwork
 
