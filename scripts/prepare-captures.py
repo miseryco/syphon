@@ -14,8 +14,8 @@ output.mkdir(exist_ok=True)
 
 mac = build / 'store-screenshots/selected/raw'
 screens = [
-    ('variations', mac / 'soft-hard.png', (40, 470, 1448, 1035)),
-    ('patches', mac / 'hardware.png', (1022, 380, 1668, 1470)),
+    ('variations', mac / 'soft-hard.png', (40, 465, 1448, 1030)),
+    ('patches', mac / 'hardware.png', (1030, 532, 1654, 1436)),
     ('loop', mac / 'loop-frame.png', (40, 217, 1448, 865)),
 ]
 for name, path, bounds in screens:
@@ -23,10 +23,9 @@ for name, path, bounds in screens:
         image.save(output / f'{name}-window.webp', lossless=True, method=6)
         image.crop(bounds).save(output / f'{name}.webp', lossless=True, method=6)
 
-tours = build / 'light-selections'
 mobile = [
-    ('iphone', tours / 'iphone-tours/iPhone-light/5E74D760-7C6B-45D8-94B9-0BA7FADDC82B.png'),
-    ('ipad', tours / 'ipad-tours/iPad-light/8832EE76-66D9-4AA7-9CE6-998D105BF3B7.png'),
+    ('iphone', mac / 'iphone-notes.png'),
+    ('ipad', mac / 'ipad-audio.png'),
 ]
 for name, path in mobile:
     with Image.open(path) as image:
