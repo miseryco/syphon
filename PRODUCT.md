@@ -10,6 +10,8 @@ Keep the booklet aligned with the Mac App Store copy. Lead with “Take your fav
 
 Use “Sample each note with multiple variations” to introduce velocity layers, MIDI CC, and round robins. Describe normalization as preserving the level differences between layers. Use “Record a bank of presets in one pass” for the capture workflow, and “Hold a note beyond the length of the sample” for sustain loops.
 
+Choose landing-page examples for what a musician can hear or make. The mobile example follows an AUv3 patch from iPhone or iPad into a desktop sampler. Gestures, field entry, and step-by-step editing belong in Support.
+
 ## Evidence
 
 The Mac screenshots show four velocity layers at C4, the TENORI-ON MIDI patch list and the sustain loop editor. The iPhone and iPad screenshots are simulator captures of note selection and audio-file resampling.

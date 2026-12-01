@@ -3,26 +3,23 @@
     <div class="feature-text">
       <h2 id="features" tabindex="-1">Sample each note with multiple variations</h2>
       <dl class="feature-list">
-        <div><dt>Velocity layers</dt><dd>Choose several velocities for each note. Enter them by hand or let Syphon space them evenly.</dd></div>
-        <div><dt>MIDI CC</dt><dd>Record the same keys at several mod-wheel or filter settings. Each setting gets its own instrument.</dd></div>
-        <div><dt>Round robin</dt><dd>Capture up to 16 takes of each note and velocity. In SFZ and Decent Sampler, repeated notes can cycle through them or pick one at random.</dd></div>
+        <div><dt>Velocity layers</dt><dd>An electric piano patch can grow brighter as you play harder. Recording it at several velocities keeps that change in tone.</dd></div>
+        <div><dt>MIDI controllers</dt><dd>If the mod wheel adds vibrato, you can capture a straight version and a version with vibrato in the same run.</dd></div>
+        <div><dt>Round robin</dt><dd>A repeated snare hit can cycle through different recordings. Capture up to 16 takes per note and velocity.</dd></div>
       </dl>
     </div>
     <figure class="capture">
       <a href="%BASE_URL%capture/variations-window.webp" data-open="lightbox" data-title="Velocity layers" data-focus-x="0.46" data-focus-y="0.53" aria-label="View the full velocity layers screenshot">
         <img class="window" src="%BASE_URL%capture/variations.webp" width="1408" height="565" loading="lazy" alt="C4 selected on the Mac keyboard, with four velocities entered under Variations.">
       </a>
-      <figcaption>Four velocity layers in one SFZ instrument. C4 was played at velocities 32, 64, 96, and 127.</figcaption>
+      <figcaption>These four recordings of C4 share one key in the finished SFZ. How hard you play selects the layer.</figcaption>
     </figure>
   </section>
   <section class="feature patches" aria-labelledby="patches-title">
     <div class="feature-text">
       <h2 id="patches-title">Record a bank of presets in one pass</h2>
-      <dl class="feature-list">
-        <div><dt>Software synths</dt><dd>When a plug-in offers a preset list, choose sounds by name or capture the whole list. Syphon switches patches as it goes and uses their names for the samples and instruments.</dd></div>
-        <div><dt>MIDI hardware</dt><dd>Enter bank and program numbers in the Patches editor. Name sounds one at a time or paste a whole bank of names in capture order.</dd></div>
-        <div><dt>Pick up where you left off</dt><dd>Save your routing, patch list and capture settings in a .syphon preset. If a run is interrupted, resume with the missing takes.</dd></div>
-      </dl>
+      <p>Pick your favorites from a plug-in’s preset list, or sample a bank from a hardware synth that responds to MIDI program changes. Syphon switches patches as it records and can export a playable instrument for each one.</p>
+      <p>If you stop halfway through a bank, keep the finished takes and pick up where you left off.</p>
     </div>
     <figure class="capture">
       <a href="%BASE_URL%capture/patches-window.webp" data-open="lightbox" data-title="MIDI patches" data-focus-x="0.79" data-focus-y="0.51" aria-label="View the full MIDI patches screenshot">
@@ -35,24 +32,19 @@
     <div class="feature-text">
       <h2 id="loops-title">Hold a note beyond the length of the sample</h2>
       <p>A sustain loop repeats part of a sample while you hold a key. Syphon can find the loop for you and keep the original attack and release.</p>
-      <dl class="feature-list">
-        <div><dt>Seam</dt><dd>Joins two points where the sound already repeats naturally.</dd></div>
-        <div><dt>Crossfade</dt><dd>Blends the end of the loop into its start to smooth the transition.</dd></div>
-        <div><dt>Spectral</dt><dd>Rebuilds the sustain as a repeating texture for noisy or chorused sounds.</dd></div>
-      </dl>
+      <p>A steady organ tone may already have a natural repeat. For a slowly shifting string pad, a crossfade can smooth the join. A spectral loop can sustain a noisy or chorused sound.</p>
     </div>
     <figure class="capture">
       <a href="%BASE_URL%capture/loop-window.webp" data-open="lightbox" data-title="Loop and release editor" data-focus-x="0.54" data-focus-y="0.44" aria-label="View the full loop editor screenshot">
         <img class="window" src="%BASE_URL%capture/loop.webp" width="1408" height="648" loading="lazy" alt="A waveform with an amber sustain region between two handles and a separate release marker.">
       </a>
-      <figcaption>Drag the handles to set the loop’s start and end. The release marker sets where playback continues when you let go.</figcaption>
+      <figcaption>The amber region repeats. The tail plays when you lift the key.</figcaption>
     </figure>
   </section>
   <section class="feature touch" aria-labelledby="touch-title">
     <div class="feature-text">
-      <h2 id="touch-title">Sample by touch</h2>
-      <p>On iPhone, pick notes one octave at a time. On iPad, place two fingers on the keyboard to set the ends of a range.</p>
-      <p>Load an AUv3 instrument or bring in a recording from Files. When the set is ready, open it in Files or share it with another app.</p>
+      <h2 id="touch-title">Bring an iPad synth into a desktop session</h2>
+      <p>Sample an AUv3 patch on your iPhone or iPad. You can play the exported instrument in Decent Sampler or an SFZ player on your computer, even if the original synth only runs on iOS.</p>
     </div>
     <div class="touch-captures">
       <figure class="capture">
@@ -70,11 +62,11 @@
     </div>
   </section>
   <section class="finishing" aria-labelledby="finishing-title">
-    <h2 id="finishing-title">Pitch, trim and export</h2>
+    <h2 id="finishing-title">Use the samples on their own or as an instrument</h2>
     <dl class="finish-list">
-      <div><dt>Pitch a recording</dt><dd>Modern shifts pitch while preserving duration. Varispeed changes pitch and speed together like tape. Retro shifts pitch in adjustable grains while preserving duration.</dd></div>
-      <div><dt>Prepare the set</dt><dd>Trim silence, add fades, and normalize the set together to preserve the level differences between layers.</dd></div>
-      <div><dt>Export an instrument</dt><dd>Write WAV or AIFF with loop markers, or let Syphon map the key ranges, velocity layers, and round robins for SFZ or Decent Sampler.</dd></div>
+      <div><dt>WAV and AIFF</dt><dd>Drop a single hit into a track or build a kit in your sampler. Each take has its own audio file, with any loop points saved inside.</dd></div>
+      <div><dt>SFZ and Decent Sampler</dt><dd>Open a finished instrument with the key ranges, velocity layers, and round robins already mapped.</dd></div>
+      <div><dt>Levels across the set</dt><dd>Trim silence, add fades, and normalize the set together to preserve the level differences between layers.</dd></div>
     </dl>
   </section>
 </div>
