@@ -5,14 +5,14 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>Syphon</title>
         <item>
             <title>1.0.0</title>
-            <pubDate>Tue, 01 Dec 2026 17:50:24 -0500</pubDate>
-            <sparkle:version>2</sparkle:version>
+            <pubDate>Wed, 02 Dec 2026 09:32:03 -0500</pubDate>
+            <sparkle:version>3</sparkle:version>
             <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/miseryco/syphon/releases/download/v1.0.0-2/Syphon-1.0.0-2.dmg" length="22785677" type="application/octet-stream" sparkle:edSignature="ezNn3suVkP+BSYBRkrDjy2bCDT+93Oumz3D9OU+uppGT051iyzDv/AD6PXH4ge2YzLPBDkO2yLxD0ku/dnQEAw=="></enclosure>
+            <enclosure url="https://github.com/miseryco/syphon/releases/download/v1.0.0-3/Syphon-1.0.0-3.dmg" length="20915967" type="application/octet-stream" sparkle:edSignature="XVSS/Lkr+efpNXUtKTajfV4/0dhP2yuToYro6STTsoCogmJQxDfTxvId629pKyyXbeFSpCU4OaBZwM4gC6a+Ag=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: h9VG8fYacDkXTKS3Pva7QlkiNHO8/jqC0CxihLvTlv4fifql3ws8n+H7aR/g75+cTZd62utVZnzS1oHNxA5EDA==
+edSignature: 4iKqmDOq+sbH6DBWcF2+3gIcTr8Tpc4MlxvJpYryEWg6ek3w99pn0pUbwDKxtaxdMd7V2v54kdXsufeQ9XWbDg==
 length: 1040
 -->
