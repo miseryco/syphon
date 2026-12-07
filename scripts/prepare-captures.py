@@ -33,10 +33,10 @@ def to_srgb(image):
 
 mac = build / 'store-screenshots/selected/raw'
 screens = [
-    ('variations', mac / 'soft-hard.png', (40, 465, 1448, 1030)),
+    ('variations', mac / 'soft-hard.png', (40, 514, 1448, 1079)),
     # 14 px inside the popover on every side, which clears its rounded corners.
-    ('patches', mac / 'hardware.png', (1032, 530, 1644, 1434)),
-    ('loop', mac / 'loop-frame.png', (40, 217, 1448, 865)),
+    ('patches', mac / 'hardware.png', (920, 686, 1532, 1470)),
+    ('loop', mac / 'loop-frame.png', (40, 132, 1448, 862)),
 ]
 for name, path, bounds in screens:
     with Image.open(path) as source:
