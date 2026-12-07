@@ -26,6 +26,11 @@
 .cover p { max-width: 24em; margin: 1.25rem 0 1.35rem; font-size: clamp(1.2rem, 1.75vw, 1.45rem); line-height: 1.35; text-wrap: pretty; }
 .booklet .get-syphon { border-radius: 5px; font-family: system-ui, -apple-system, sans-serif; font-size: .95rem; color: #fff8ed; background: #352c23; }
 .booklet .get-syphon:hover { background: #624128; }
+.store-actions { display: flex; align-items: stretch; gap: .6rem; flex-wrap: wrap; }
+.booklet .ios-link { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+.booklet .ios-link:hover { background: #e7ddce; }
+.closing-action p { margin-top: .75rem; font: 400 1rem/1.5 system-ui, -apple-system, sans-serif; color: var(--muted); }
+.closing-action p:target { color: var(--ink); }
 .cover-object { width: min(79%, 312px); justify-self: center; }
 .cover-object img { width: 100%; height: auto; filter: drop-shadow(5px 11px 8px rgb(75 49 23 / 17%)) drop-shadow(9px 24px 22px rgb(93 66 35 / 14%)); }
 .sources { padding: 1.55rem 0 2.6rem; border-top: 1px solid var(--rule); }
@@ -82,7 +87,8 @@
   .cover h1 { grid-column: 1; grid-row: 1; align-self: center; font-size: clamp(2.85rem, 10.8vw, 4.1rem); line-height: .98; }
   .cover-object { grid-column: 2; grid-row: 1; width: 94%; align-self: center; margin-right: 5%; }
   .cover p { grid-column: 1/-1; margin: 1.25rem 0 1rem; max-width: 25em; font-size: 1.19rem; }
-  .cover .get-syphon { grid-column: 1/-1; }
+  .cover .store-actions { grid-column: 1/-1; }
+  .store-actions .get-syphon { padding-inline: .85em; }
   .sources { padding: 1.35rem 0 1.55rem; }
   .tabletop { display: flex; flex-direction: column; gap: .5rem; margin-top: 1rem; }
   .specimen { display: grid; grid-template-columns: 37% 1fr; align-items: center; gap: 7%; }

@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
       transformIndexHtml: {
         order: 'pre',
         handler(html, { filename }) {
-          if (filename.endsWith('/download/index.html')) {
+          if (html.includes('data-mac-download')) {
             const destination = existsSync(feed)
               ? execFileSync('python3', [fileURLToPath(new URL('./scripts/appcast_download.py', import.meta.url)),
                 fileURLToPath(feed)], { encoding: 'utf8' }).trim()
@@ -28,10 +28,7 @@ export default defineConfig(({ mode }) => {
               if (!['https:', 'http:'].includes(url.protocol)) throw new Error('Invalid Mac download URL')
               const link = url.origin === 'https://site.invalid' ? url.pathname + url.search + url.hash : url.href
               const href = link.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
-              html = html.replace(/<p data-mac-download>.*?<\/p>/, () =>
-                `<p>You’ll need the license key in your Polar purchase email.</p>
-                 <p data-mac-download><a href="${href}">Download Syphon for Mac</a></p>
-                 <p>Open the disk image, drag Syphon into Applications, then launch Syphon and enter your key.</p>`)
+              html = html.replace(/data-mac-download href="[^"]*"/, () => `data-mac-download href="${href}"`)
             }
           }
           const pageLink = `href="%BASE_URL%${basename(dirname(filename))}/"`
