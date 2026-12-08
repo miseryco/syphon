@@ -18,4 +18,4 @@ The Mac screenshots show four velocity layers at C4, the TENORI-ON MIDI patch li
 
 ## Action
 
-The Mac purchase button opens Polar checkout. The iOS button links to the App Store availability note until launch. Existing Mac customers can download the installer at the foot of the page. The intended base is /syphon/. The user chose the Henrietta booklet design.
+The Mac purchase button opens Polar checkout. The iOS button opens Syphon’s App Store listing for iPhone and iPad. Existing Mac customers can download the installer at the foot of the page. The intended base is /syphon/. The user chose the Henrietta booklet design.
