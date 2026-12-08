@@ -6,7 +6,7 @@
 .document-hero p { max-width: 46ch; margin-top: 1rem; font-size: clamp(1.22rem, 2.1vw, 1.55rem); line-height: 1.38; text-wrap: pretty; }
 .document-hero time, .document-hero .contact-link { display: inline-block; margin-top: .85rem; font: 400 .95rem/1.4 system-ui, -apple-system, sans-serif; color: var(--muted); }
 .document-hero .contact-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--rust); }
-.document-section { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.65fr); gap: 6%; padding: 2.5rem 0; border-top: 1px solid var(--rule); scroll-margin-block-start: 1rem; }
+.document-section { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.65fr); gap: 6%; padding: 2.5rem 0; scroll-margin-block-start: 1rem; }
 .document-section h2 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); line-height: 1.12; letter-spacing: -.024em; text-wrap: balance; }
 .document-section p, .document-section ol { font: 400 1.03rem/1.58 system-ui, -apple-system, sans-serif; }
 .document-section p, .document-section li { text-wrap: pretty; }

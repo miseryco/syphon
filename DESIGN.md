@@ -10,4 +10,4 @@ The image itself opens a captioned dialog by click, tap or keyboard. The cover a
 
 ## Support and Privacy
 
-Both pages use the booklet’s paper, upright Henrietta headings and system-font body copy. A thin rule separates each topic. On wider screens the heading sits beside the instructions. On phones it sits directly above them. The wordmark returns to the landing page and the footer marks the current page.
+Both pages use the booklet’s paper, upright Henrietta headings and system-font body copy. Vertical spacing separates the topics. On wider screens the heading sits beside the instructions. On phones it sits directly above them. The wordmark returns to the landing page and the footer marks the current page.

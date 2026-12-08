@@ -16,7 +16,7 @@
   font-family: var(--display);
 }
 .sheet { width: min(1100px, 86%); margin: 0 auto; }
-.masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 77px; border-bottom: 1px solid var(--ink); }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 77px; }
 .wordmark { font-size: 2.1rem; letter-spacing: -.04em; line-height: 1; }
 .booklet .features-link { font-family: system-ui, -apple-system, sans-serif; }
 .cover { display: grid; grid-template-columns: 1.22fr 1fr; align-items: center; column-gap: 3%; padding: clamp(2.5rem, 4vw, 3.8rem) 5% clamp(2.6rem, 3.8vw, 3.8rem) 0; }
@@ -33,7 +33,7 @@
 .closing-action p:target { color: var(--ink); }
 .cover-object { width: min(79%, 312px); justify-self: center; }
 .cover-object img { width: 100%; height: auto; filter: drop-shadow(5px 11px 8px rgb(75 49 23 / 17%)) drop-shadow(9px 24px 22px rgb(93 66 35 / 14%)); }
-.sources { padding: 1.55rem 0 2.6rem; border-top: 1px solid var(--rule); }
+.sources { padding: 1.55rem 0 2.6rem; }
 .sources h2 { font-size: clamp(1.85rem, 2.8vw, 2.4rem); line-height: 1.16; letter-spacing: -.024em; }
 .tabletop { display: grid; grid-template-columns: 1.04fr 1fr .94fr; gap: 4%; padding: 0 1.5%; margin-top: .5rem; }
 .specimen { min-width: 0; }
@@ -46,11 +46,10 @@
 .plugin .source-art { width: min(89%, 249px); transform: rotate(-7deg) translateY(6%); }
 .midi .source-art { width: min(61%, 166px); transform: rotate(9deg) translateY(-1%); }
 .audio-file .source-art { width: min(77%, 191px); }
-.specimen figcaption { position: relative; margin-top: .65rem; padding-top: 15px; border-top: 1px solid var(--rule); }
-.specimen figcaption::before { position: absolute; width: 1px; height: .55rem; bottom: 100%; left: 1.1rem; background: var(--rule); content: ''; }
+.specimen figcaption { margin-top: .65rem; }
 .specimen h3 { font-size: 1.55rem; line-height: 1.14; letter-spacing: -.018em; }
 .specimen p { max-width: 27ch; margin-top: .4rem; color: var(--muted); font-family: system-ui, -apple-system, sans-serif; line-height: 1.42; font-size: 1rem; }
-.booklet .feature { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: 8%; padding: clamp(2.4rem, 5vw, 4.4rem) 1.5%; border-top: 1px solid var(--rule); }
+.booklet .feature { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: 8%; padding: clamp(2.4rem, 5vw, 4.4rem) 1.5%; }
 .booklet .feature h2, .booklet .finishing h2 { font-size: clamp(2.1rem, 3.7vw, 3.45rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
 .booklet .feature p { margin-top: .9rem; font-size: 1.25rem; line-height: 1.34; }
 .booklet .feature-list { margin-top: 1.15rem; }
@@ -64,7 +63,7 @@
 .booklet .patches .capture { grid-column: 1; grid-row: 1; max-width: 17.5rem; justify-self: center; }
 .touch-captures { display: grid; grid-template-columns: 28fr 72fr; align-items: end; gap: 5%; width: 100%; max-width: 31rem; justify-self: center; }
 .touch-captures img { width: 100%; height: auto; }
-.booklet .finishing { border-top: 1px solid var(--ink); padding: 2.3rem 1.5% 2.7rem; }
+.booklet .finishing { padding: 2.3rem 1.5% 2.7rem; }
 .booklet .finishing h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
 .booklet .finish-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%; margin-top: 1.45rem; }
 .booklet .finish-list dd { margin-top: .36rem; }
@@ -93,8 +92,7 @@
   .tabletop { display: flex; flex-direction: column; gap: .5rem; margin-top: 1rem; }
   .specimen { display: grid; grid-template-columns: 37% 1fr; align-items: center; gap: 7%; }
   .specimen .object-space { height: 112px; }
-  .specimen figcaption { padding: 0; margin: 0; border: 0; }
-  .specimen figcaption::before { display: none; }
+  .specimen figcaption { margin: 0; }
   .specimen h3 { font-size: 1.42rem; }
   .specimen p { font-size: 1rem; line-height: 1.36; margin-top: .2rem; }
   .midi .source-art { width: min(70%, 105px); }
