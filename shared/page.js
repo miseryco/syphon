@@ -1,3 +1,5 @@
+import './key-sounds.js'
+
 // Move the keyboard reading position with an in-page jump and keep the fragment shareable.
 for (const link of document.querySelectorAll('a[href^="#"]')) {
   link.addEventListener('click', event => {
@@ -78,7 +80,12 @@ for (const dialog of document.querySelectorAll('dialog')) {
 
 if ('IntersectionObserver' in window) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  const videos = document.querySelectorAll('video[data-loop]')
+  const videos = []
+  for (const video of document.querySelectorAll('video[data-loop]')) {
+    // Some iOS web views play every video fullscreen. Keep the still artwork there.
+    if (video.webkitSupportsPresentationMode?.('inline') === false) video.remove()
+    else videos.push(video)
+  }
   const visible = new Set()
 
   function updateIcons() {

@@ -2,6 +2,9 @@
   font-family: 'VC Henrietta';
   src: url('./assets/fonts/henrietta.woff2') format('woff2');
   font-style: normal; font-weight: 400; font-display: swap;
+  /* Chrome and Safari set lines by the hhea metrics. Firefox would use the
+     typo metrics and set every line 0.1em higher, off the cover cable. */
+  ascent-override: 100%; descent-override: 20%; line-gap-override: 20%;
 }
 .booklet {
   --surface: #f6f1e6;
@@ -19,23 +22,235 @@
 .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 77px; }
 .wordmark { font-size: 2.1rem; letter-spacing: -.04em; line-height: 1; }
 .booklet .features-link { font-family: system-ui, -apple-system, sans-serif; }
-.cover { display: grid; grid-template-columns: 1.22fr 1fr; align-items: center; column-gap: 3%; padding: clamp(2.5rem, 4vw, 3.8rem) 5% clamp(2.6rem, 3.8vw, 3.8rem) 0; }
-.cover-type { max-width: 35rem; }
-.cover h1 { font-size: clamp(4.6rem, 7.8vw, 6rem); line-height: .97; letter-spacing: -.038em; }
-.cover h1 span { display: block; }
-.cover p { max-width: 24em; margin: 1.25rem 0 1.35rem; font-size: clamp(1.2rem, 1.75vw, 1.45rem); line-height: 1.35; text-wrap: pretty; }
-.booklet .get-syphon { border-radius: 5px; font-family: system-ui, -apple-system, sans-serif; font-size: .95rem; color: #fff8ed; background: #352c23; }
-.booklet .get-syphon:hover { background: #624128; }
-.store-actions { display: flex; align-items: stretch; gap: .6rem; flex-wrap: wrap; }
-.booklet .ios-link { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
-.booklet .ios-link:hover { background: #e7ddce; }
-.closing-action p { margin-top: .75rem; font: 400 1rem/1.5 system-ui, -apple-system, sans-serif; color: var(--muted); }
+/* The cable is a transparent Blender plate. Text planes share its stacking context. */
+.opening {
+  --cobalt: #2639a4;
+  --ivory: #fff8df;
+  --amber: #f79836;
+  --gutter: max(5%, calc((100% - 83rem) / 2));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--cobalt);
+}
+.cover-stage {
+  position: relative;
+  z-index: 1;
+  margin-left: max(var(--gutter), calc(50% - 2.56em));
+  width: max-content;
+  font-size: min(15.7vw, clamp(5rem, 2.5rem + 6.05vw, 8.75rem));
+  padding-block: 1.09em .82em;
+  color: var(--ivory);
+}
+.cover-stage h1 { font-size: 1em; letter-spacing: -.038em; line-height: .88; }
+.cover-line { display: block; padding-left: .4em; white-space: nowrap; }
+.front-lettering, .back-letter { position: relative; }
+.front-lettering { z-index: 2; }
+.back-letter { z-index: 0; }
+.cover-rig {
+  position: absolute;
+  z-index: 1;
+  right: -.68em;
+  bottom: 0;
+  width: 2.65em;
+  aspect-ratio: 3 / 4;
+  pointer-events: none;
+  user-select: none;
+}
+.cover-rig .cable { position: relative; z-index: 1; width: 100%; height: 100%; }
+/* The pour is a 36-frame Blender loop, cropped at the waterline. The pool canvas
+   paints over its foot, so the stream enters the animated surface. */
+.cover-rig .pour {
+  position: absolute;
+  z-index: 2;
+  left: 70%;
+  bottom: 0;
+  height: calc(22.9% * 175 / 240);
+  aspect-ratio: 160 / 175;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(to bottom, transparent, black 4.1%);
+}
+.pour img, .pour canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pour canvas, .pour[data-playing] img { visibility: hidden; }
+.pour[data-playing] canvas { visibility: visible; }
+[data-pool-impact] { position: absolute; left: 70%; bottom: 0; }
+.cover-brand {
+  position: absolute;
+  z-index: 2;
+  top: 0; left: 50%;
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  margin-top: clamp(1.4rem, 2.1vw, 2.25rem);
+  transform: translateX(-50%);
+  color: var(--ivory);
+  font-size: clamp(1.45rem, 1.2rem + .7vw, 1.85rem);
+  letter-spacing: -.035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cover-brand img { width: 1.6em; height: auto; }
+.pool-surface {
+  position: relative;
+  padding-inline: var(--gutter);
+  background: var(--amber);
+  color: #261d18;
+}
+.cover-copy {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 21.5rem);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-block: clamp(2rem, 3.1vw, 3.2rem);
+}
+.cta-statement, .cta-detail { display: block; }
+/* A step above the text after it, well short of the feature headings. */
+.cta-statement { font: 400 clamp(1.55rem, 2.5vw, 2.1rem)/1.12 var(--display); letter-spacing: -.024em; text-wrap: balance; }
+.cta-detail { max-width: 54ch; margin-top: .85rem; font: 400 clamp(1.1rem, 1rem + .4vw, 1.32rem)/1.32 var(--display); }
+[data-cover-pool] {
+  position: absolute;
+  z-index: 2;
+  left: 0; top: -12px;
+  width: 100%; height: min(calc(100% + 12px), 342px);
+  pointer-events: none;
+  visibility: hidden;
+}
+[data-pool-ready] { visibility: visible; }
+/* The two store links share the case and front bevel of a pair of instrument keys.
+   Each link and its bevel stay put; the face sinks onto the bevel on its own
+   compositor layer, so the label is rasterized once and never repainted. */
+.store-actions {
+  --case: #292722;
+  --key-face: #fff8e9;
+  --key-edge: #bba98e;
+  --key-travel: 3px;
+  --key-lift: 3px;
+  --key-ease: cubic-bezier(.22, 1, .36, 1);
+  /* Overshoots a little, so a raised key bounces into place. */
+  --key-spring: cubic-bezier(.3, .7, .4, 1.5);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px 5px 7px;
+  background: var(--case);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgb(59 33 8 / 17%);
+}
+.store-actions .get-syphon {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: stretch;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 0 var(--key-travel);
+  color: #26251e;
+  font: 550 .87rem/1.35 system-ui, sans-serif;
+  /* Holding a key on iOS would otherwise start a text selection. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* The bevel is the face's footprint, one travel lower. A pressed face covers it. */
+.store-actions .get-syphon::before {
+  content: '';
+  position: absolute;
+  inset: var(--key-travel) 0 0;
+  z-index: -1;
+  border-radius: 7px;
+  background: var(--key-edge);
+}
+.key-face {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: .72rem;
+  align-content: space-between;
+  min-height: calc(7.4rem - var(--key-travel));
+  padding: .9rem 1rem .85rem;
+  border-radius: 7px;
+  background: var(--key-face);
+  box-shadow: inset 0 1px 0 #fff;
+  will-change: transform;
+  /* The link's own box, which never moves, stays the pointer's target. Otherwise a
+     face moving under a held pointer changes the element beneath it, and WebKit
+     drops :active mid-press. */
+  pointer-events: none;
+  /* A key left alone settles slowly back into the case. */
+  transition: transform .5s var(--key-ease);
+}
+.key-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #fffefa;
+  opacity: 0;
+  transition: opacity .18s var(--key-ease);
+}
+.platform-icon {
+  width: 1.65rem; height: 1.45rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.platform-name {
+  display: block;
+  margin-top: .1rem;
+  font: 400 clamp(1.9rem, 2.6vw, 2.5rem)/.98 var(--display);
+  letter-spacing: -.035em;
+}
+.key-face::after {
+  content: '';
+  position: absolute;
+  top: 1.1rem; right: 1rem;
+  width: .7rem; height: .7rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  background: linear-gradient(135deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+  transition: transform .18s var(--key-ease);
+}
+/* States change only the timing, so Reduce Motion still turns transitions off. */
+@media (hover: hover) {
+  .get-syphon:hover .key-face {
+    transform: translateY(calc(-1 * var(--key-lift)));
+    transition-duration: .28s;
+    transition-timing-function: var(--key-spring);
+  }
+  .get-syphon:hover .key-face::before { opacity: 1; }
+  .get-syphon:hover .key-face::after {
+    transform: translate(2px, -2px);
+    transition-duration: .32s;
+    transition-timing-function: var(--key-spring);
+    transition-delay: .04s;
+  }
+}
+.store-actions .get-syphon:active .key-face {
+  transform: translateY(var(--key-travel));
+  transition-duration: .06s;
+  transition-timing-function: var(--key-ease);
+}
+.store-actions .get-syphon:focus-visible { outline: none; }
+.store-actions .get-syphon:focus-visible .key-face { outline: 3px solid #2639a4; outline-offset: -5px; }
+@media (prefers-reduced-motion: reduce) {
+  .key-face, .key-face::before, .key-face::after { transition: none; }
+}
+.closing-action .store-actions { max-width: 21.5rem; }
+.closing-action p { margin-top: 1.25rem; font: 400 1rem/1.5 system-ui, -apple-system, sans-serif; color: var(--muted); }
 .closing-action p:target { color: var(--ink); }
-.cover-object { width: min(79%, 312px); justify-self: center; }
-.cover-object img { width: 100%; height: auto; filter: drop-shadow(5px 11px 8px rgb(75 49 23 / 17%)) drop-shadow(9px 24px 22px rgb(93 66 35 / 14%)); }
-.sources { padding: 1.55rem 0 2.6rem; }
-.sources h2 { font-size: clamp(1.85rem, 2.8vw, 2.4rem); line-height: 1.16; letter-spacing: -.024em; }
-.tabletop { display: grid; grid-template-columns: 1.04fr 1fr .94fr; gap: 4%; padding: 0 1.5%; margin-top: .5rem; }
+.sources {
+  position: relative;
+  padding: clamp(2rem, 3.3vw, 3.4rem) 0 clamp(2.75rem, 4.2vw, 4rem);
+  color: var(--ink);
+}
+.tabletop { display: grid; grid-template-columns: 1.04fr 1fr .94fr; gap: 4%; padding: 0 1.5%; }
 .specimen { min-width: 0; }
 .object-space { height: clamp(142px, 14.7vw, 198px); display: flex; justify-content: center; align-items: center; }
 .source-art { position: relative; filter: drop-shadow(2px 7px 4px rgb(85 60 28 / 17%)) drop-shadow(4px 13px 11px rgb(64 45 24 / 11%)); }
@@ -47,10 +262,10 @@
 .midi .source-art { width: min(61%, 166px); transform: rotate(9deg) translateY(-1%); }
 .audio-file .source-art { width: min(77%, 191px); }
 .specimen figcaption { margin-top: .65rem; }
-.specimen h3 { font-size: 1.55rem; line-height: 1.14; letter-spacing: -.018em; }
+.specimen h2 { font-size: 1.55rem; line-height: 1.14; letter-spacing: -.018em; }
 .specimen p { max-width: 27ch; margin-top: .4rem; color: var(--muted); font-family: system-ui, -apple-system, sans-serif; line-height: 1.42; font-size: 1rem; }
 .booklet .feature { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: 8%; padding: clamp(2.4rem, 5vw, 4.4rem) 1.5%; }
-.booklet .feature h2, .booklet .finishing h2 { font-size: clamp(2.1rem, 3.7vw, 3.45rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.booklet .feature h2, .booklet .finishing h2 { font-size: clamp(2.1rem, 3.7vw, 3.45rem); line-height: 1.04; letter-spacing: -.035em; }
 .booklet .feature p { margin-top: .9rem; font-size: 1.25rem; line-height: 1.34; }
 .booklet .feature-list { margin-top: 1.15rem; }
 .booklet .feature-list > div + div { margin-top: .7rem; }
@@ -68,11 +283,15 @@
 .booklet .finish-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%; margin-top: 1.45rem; }
 .booklet .finish-list dd { margin-top: .36rem; }
 .closing-action { padding: 0 1.5% 2.5rem; }
+@media (max-width: 900px) {
+  .cover-stage { padding-block: 1.16em .79em; }
+  .cover-brand { margin-top: 1rem; }
+  .cover-rig { right: -.56em; }
+}
 @media (max-width: 760px) {
+  .cover-copy { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 1.75rem 2rem; }
+  .cover-copy .store-actions { width: min(100%, 23rem); }
   .sheet { width: 89%; }
-  .cover { grid-template-columns: 1.4fr 1fr; padding-right: 0; }
-  .cover h1 { font-size: clamp(3.7rem, 9vw, 4.7rem); }
-  .cover-object { width: 81%; }
   .tabletop { gap: 4%; padding: 0; }
   .object-space { height: 124px; }
   .specimen p { font-size: .96rem; }
@@ -81,19 +300,17 @@
   .sheet { width: calc(100% - 38px); }
   .masthead { min-height: 63px; }
   .wordmark { font-size: 1.82rem; }
-  .cover { grid-template-columns: minmax(0, 1fr) 29%; column-gap: 3%; align-items: start; padding: 2.25rem 0 2.25rem; }
-  .cover-type { display: contents; }
-  .cover h1 { grid-column: 1; grid-row: 1; align-self: center; font-size: clamp(2.85rem, 10.8vw, 4.1rem); line-height: .98; }
-  .cover-object { grid-column: 2; grid-row: 1; width: 94%; align-self: center; margin-right: 5%; }
-  .cover p { grid-column: 1/-1; margin: 1.25rem 0 1rem; max-width: 25em; font-size: 1.19rem; }
-  .cover .store-actions { grid-column: 1/-1; }
-  .store-actions .get-syphon { padding-inline: .85em; }
+  .cover-stage { margin-left: var(--gutter); }
+  /* The connector reaches the middle of a phone, so the name takes its own row. */
+  .cover-brand { position: relative; left: auto; width: fit-content; margin: 0 auto; padding-top: 1rem; transform: none; }
+  .key-face { min-height: calc(6rem - var(--key-travel)); gap: .47rem; padding: .72rem .9rem; }
+  .cover-copy { padding-block: 1.55rem 1.7rem; }
   .sources { padding: 1.35rem 0 1.55rem; }
-  .tabletop { display: flex; flex-direction: column; gap: .5rem; margin-top: 1rem; }
+  .tabletop { display: flex; flex-direction: column; gap: .5rem; }
   .specimen { display: grid; grid-template-columns: 37% 1fr; align-items: center; gap: 7%; }
   .specimen .object-space { height: 112px; }
   .specimen figcaption { margin: 0; }
-  .specimen h3 { font-size: 1.42rem; }
+  .specimen h2 { font-size: 1.42rem; }
   .specimen p { font-size: 1rem; line-height: 1.36; margin-top: .2rem; }
   .midi .source-art { width: min(70%, 105px); }
 }

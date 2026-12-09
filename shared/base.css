@@ -1,8 +1,9 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: system-ui, -apple-system, sans-serif; font-size: 1rem; line-height: 1.5; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { font-weight: inherit; }
+h1, h2, h3, dt { text-wrap: balance; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a, button { color: inherit; }
 a { text-underline-offset: .22em; }
@@ -28,7 +29,6 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 .window { width: 100%; height: auto; }
 .capture figcaption { margin-top: .65rem; font: 400 .86rem/1.45 system-ui, -apple-system, sans-serif; color: var(--muted); }
 .capture figcaption samp { font: 500 .95em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
-.features p, .features dd { text-wrap: pretty; }
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: .9rem 0; color: var(--muted); font: 400 .8125rem/1.45 system-ui, -apple-system, sans-serif; }
 .footer .dot { margin: 0 .2em; }
 .footer nav { display: flex; gap: 18px; }

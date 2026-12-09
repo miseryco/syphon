@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#f6f1e6" />
+		<meta name="theme-color" content="#2639a4" />
 		<meta
 			name="description"
 			content="Turn your synth patches and recordings into instruments for SFZ or Decent Sampler. Record whole banks with velocity layers and loop sustained sounds on Mac, iPhone and iPad."
@@ -14,39 +14,60 @@
 		<link rel="stylesheet" href="./shared/base.css" />
 		<link rel="stylesheet" href="./booklet.css" />
 		<script type="module" src="./shared/page.js"></script>
+		<script type="module" src="./shared/cover-pool.js"></script>
 	</head>
 	<body class="booklet">
 		<a href="#main" class="skip">Skip to content</a>
-		<div class="sheet">
-			<main id="main" tabindex="-1">
-				<div class="cover">
-					<div class="cover-type">
-						<h1>Sample any <span>patch</span></h1>
+		<main id="main" tabindex="-1">
+			<div class="opening">
+				<p class="cover-brand">
+					<img
+						src="/art/syphon-app-light.webp"
+						width="640"
+						height="640"
+						alt="Syphon’s app icon, an S-shaped glass tube filled with amber."
+						decoding="async"
+					/>
+					Syphon
+				</p>
+				<div class="cover-stage">
+					<h1 aria-label="Sample any patch"><span class="front-lettering">Sample</span> <span class="cover-line"><span class="front-lettering">any patc</span><span class="back-letter">h</span></span></h1>
+					<div class="cover-rig" aria-hidden="true">
+						<img class="cable" src="/art/cover-cable.webp" width="900" height="1200" alt="" fetchpriority="high" />
+						<span class="pour">
+							<img src="/art/cover-pour.webp" width="160" height="175" alt="" />
+							<canvas
+								data-pour-loop
+								data-src="%BASE_URL%art/cover-pour-loop.webp"
+								data-frames="36"
+								data-columns="6"
+								data-fps="30"
+								width="160"
+								height="175"
+							></canvas>
+						</span>
+						<span data-pool-impact></span>
+					</div>
+				</div>
+				<div class="pool-surface">
+					<div class="cover-copy">
 						<p>
-							Choose your notes and presets, then press Generate. Syphon records every variation, trims
-							the silence, and maps your synth patches across the keyboard.
+							<strong class="cta-statement">Choose your notes and presets, then press Generate.</strong>
+							<span class="cta-detail">Syphon records every variation, trims the silence, and maps your synth patches across the keyboard.</span>
 						</p>
 						<!-- include action -->
 					</div>
-					<picture class="cover-object">
-						<source media="(prefers-color-scheme: dark)" srcset="%BASE_URL%art/syphon-app-dark.webp" />
-						<img
-							src="%BASE_URL%art/syphon-app-light.webp"
-							width="640"
-							height="640"
-							alt="Syphon’s app icon, an S-shaped glass tube filled with amber."
-							fetchpriority="high"
-						/>
-					</picture>
+					<canvas data-cover-pool aria-hidden="true"></canvas>
 				</div>
-				<section class="sources" aria-labelledby="sources-title">
-					<h2 id="sources-title">What’s on your desk?</h2>
+			</div>
+			<div class="sheet">
+				<section class="sources">
 					<div class="tabletop">
 						<figure class="specimen plugin">
 							<div class="object-space">
 								<div class="source-art">
 									<img
-										src="%BASE_URL%art/plugin-swirl.webp?v=2"
+										src="/art/plugin-swirl.webp?v=2"
 										width="416"
 										height="220"
 										alt="A silver plug-in panel with two glass tubes of amber."
@@ -62,7 +83,7 @@
 								</div>
 							</div>
 							<figcaption>
-								<h3>Plugin</h3>
+								<h2>Plugin</h2>
 								<p>Load an Audio Unit or VST3 on Mac, or an AUv3 on iPhone or iPad.</p>
 							</figcaption>
 						</figure>
@@ -70,7 +91,7 @@
 							<div class="object-space">
 								<div class="source-art">
 									<img
-										src="%BASE_URL%art/midi-swirl.webp?v=2"
+										src="/art/midi-swirl.webp?v=2"
 										width="332"
 										height="312"
 										alt="A coiled amber MIDI cable with a five-pin plug."
@@ -86,7 +107,7 @@
 								</div>
 							</div>
 							<figcaption>
-								<h3>MIDI Device</h3>
+								<h2>MIDI Device</h2>
 								<p>Syphon plays your synth over MIDI and records its sound.</p>
 							</figcaption>
 						</figure>
@@ -94,7 +115,7 @@
 							<div class="object-space">
 								<div class="source-art">
 									<img
-										src="%BASE_URL%art/audio-swirl.webp"
+										src="/art/audio-swirl.webp"
 										width="382"
 										height="262"
 										alt="Seven clear capsules filled with amber, arranged as a waveform."
@@ -110,7 +131,7 @@
 								</div>
 							</div>
 							<figcaption>
-								<h3>Audio File</h3>
+								<h2>Audio File</h2>
 								<p>Re-pitch audio recordings with your choice of algorithm.</p>
 							</figcaption>
 						</figure>
@@ -121,9 +142,9 @@
 					<!-- include action -->
 					<p id="mac-download" tabindex="-1">Already have a Mac license? <a data-mac-download href="https://polar.sh/misery-co/portal">Download Syphon for Mac</a>.</p>
 				</div>
-			</main>
-			<!-- include footer -->
-		</div>
+			</div>
+		</main>
+		<div class="sheet"><!-- include footer --></div>
 		<!-- include dialogs -->
 	</body>
 </html>
