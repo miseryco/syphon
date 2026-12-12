@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e6">
+  <meta name="description" content="Download community capture presets for Syphon, including four sets for sampling the Yamaha TENORI-ON.">
+  <title>Community presets | Syphon</title>
+  <link rel="canonical" href="https://misery.co/syphon/community-presets/">
+  <!-- include favicons -->
+  <link rel="preload" href="../assets/fonts/henrietta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../booklet.css">
+  <link rel="stylesheet" href="../shared/document.css">
+</head>
+<body class="booklet document">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sheet">
+    <header class="masthead">
+      <a class="wordmark" href="%BASE_URL%" aria-label="Syphon home">Syphon</a>
+      <a class="features-link" href="%BASE_URL%support/">Support</a>
+    </header>
+    <main id="main" tabindex="-1">
+      <header class="document-hero">
+        <h1>Community presets</h1>
+        <p>Download capture settings for your instrument. To share a preset of your own, email <a href="mailto:syphon@misery.co">syphon@misery.co</a>.</p>
+      </header>
+      <section class="document-section" aria-labelledby="tenori-on">
+        <div>
+          <h2 id="tenori-on">Yamaha TENORI-ON</h2>
+          <p class="preset-credit">By rileyjshaw</p>
+        </div>
+        <div>
+          <p>Each preset selects patches over MIDI and records your TENORI-ON. The melodic voices were grouped by which ones still sounded at the end of a ten-second hold on middle C.</p>
+          <dl class="preset-downloads">
+            <dt><a download href="%BASE_URL%presets/TENORI-ON%20Plucks.syphon">TENORI-ON Plucks</a></dt>
+            <dd>84 voices that faded into the noise floor. Records the decay with looping off.</dd>
+            <dt><a download href="%BASE_URL%presets/TENORI-ON%20Pads.syphon">TENORI-ON Pads</a></dt>
+            <dd>155 voices that kept sounding. Uses a 2.5-second hold and Automatic looping.</dd>
+            <dt><a download href="%BASE_URL%presets/TENORI-ON%20Drumkits.syphon">TENORI-ON Drumkits</a></dt>
+            <dd>All 14 factory kits, HighKit through MidKit. Records 16 consecutive notes per kit.</dd>
+            <dt><a download href="%BASE_URL%presets/TENORI-ON%20User.syphon">TENORI-ON User</a></dt>
+            <dd>Records the 16 sample positions in each of the three user voices. Load your samples into User1, User2 or User3 on the TENORI-ON first.</dd>
+          </dl>
+        </div>
+      </section>
+      <section class="document-section" aria-labelledby="install">
+        <h2 id="install">Use a preset on Mac</h2>
+        <div>
+          <p>In Finder, choose <strong>Go → Go to Folder…</strong> and open the preset folder for your edition of Syphon. If the <strong>Presets</strong> folder is missing, create it inside the <strong>Syphon</strong> folder.</p>
+          <dl class="preset-paths">
+            <dt>Direct download</dt>
+            <dd><code>~/Library/Application Support/Syphon/Presets</code></dd>
+            <dt>Mac App Store</dt>
+            <dd><code>~/Library/Containers/co.misery.Syphon/Data/Library/Application Support/Syphon/Presets</code></dd>
+          </dl>
+          <p>Copy the downloaded <code>.syphon</code> file into that folder. In Syphon, open <strong>Settings → Presets</strong>, select it and choose <strong>Load</strong>. Then choose your MIDI destination and audio input.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- include footer -->
+</body>
+</html>

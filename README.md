@@ -14,9 +14,15 @@ npm ci
 npm run dev
 ```
 
-Run `npm run build` and `npm run preview` to serve the production build on localhost. The footer links to Changelog, Compatibility, Guides, Support and Privacy.
+Run `npm run build` and `npm run preview` to serve the production build on localhost. The footer links to Changelog, Compatibility, Guides, Community presets, Support and Privacy.
 
 The directory at `/syphon/guides/` links to a static how-to at `/syphon/export-formats/<slug>/` for each bundled format. To add one, enter its name, title and summary in `export-formats/catalogue.js` and write the instructions in `export-formats/<slug>/index.html`. Vite wraps the instructions in the shared guide layout and includes the page in the production sitemap.
+
+## Community presets
+
+The download page is in `community-presets/index.html`. The files under `public/presets/` are portable Syphon capture settings. Omit hardware device IDs, destination paths and bookmarks from contributed files.
+
+For the TENORI-ON set, rileyjshaw recorded all 239 normal voices at MIDI note 60 and velocity 100, with a ten-second hold. Each WAV includes release time. The split uses stereo RMS over 9.75–10.00 seconds after subtracting each channel’s mean. The lower quartile across recordings measured −86.88 dBFS (interface noise). Signals at least twice that RMS (−80.86 dBFS) went into Pads, including long decays still above the threshold. The remaining voices went into Plucks. The [Yamaha voice list](https://jp.yamaha.com/files/download/other_assets/4/314164/tnrw_tnro_en_om_a0.pdf#page=119) gives the separate kit and user program addresses.
 
 ## Publish
 

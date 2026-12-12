@@ -1,0 +1,261 @@
+{
+  "capture": {
+    "holdSeconds": 10,
+    "maximumSeconds": 12,
+    "minimumReleaseSeconds": 0.5,
+    "prerollSeconds": 0.2,
+    "quietSeconds": 0.5,
+    "renderMode": "offline",
+    "tempoBPM": 120
+  },
+  "input": {
+    "hardware": {
+      "_0": {
+        "inputChannels": [
+          0,
+          1
+        ],
+        "midiChannel": 1
+      }
+    }
+  },
+  "midi": {
+    "channels": [],
+    "controllers": [
+      {
+        "number": 91,
+        "values": [
+          0
+        ]
+      },
+      {
+        "number": 93,
+        "values": [
+          0
+        ]
+      }
+    ],
+    "patchGroups": [
+      {
+        "lsb": [
+          1
+        ],
+        "msb": [
+          63
+        ],
+        "programs": [
+          2,
+          3,
+          5,
+          7,
+          10,
+          13,
+          15,
+          16,
+          23,
+          24,
+          25,
+          34,
+          37,
+          40,
+          41,
+          42,
+          45,
+          46,
+          51,
+          53,
+          55,
+          56,
+          63,
+          65,
+          68,
+          69,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79,
+          85,
+          93,
+          110,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          123,
+          124,
+          125
+        ]
+      },
+      {
+        "lsb": [
+          2
+        ],
+        "msb": [
+          63
+        ],
+        "programs": [
+          2,
+          4,
+          7,
+          8,
+          14,
+          16,
+          17,
+          18,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27,
+          48,
+          50,
+          53,
+          54,
+          55,
+          56,
+          62,
+          65,
+          67,
+          70,
+          74,
+          75,
+          78,
+          79,
+          80,
+          82,
+          83,
+          85,
+          87,
+          88,
+          90,
+          91,
+          92,
+          94,
+          95,
+          96
+        ]
+      }
+    ],
+    "patchNames": [
+      "Photopia",
+      "Pearl",
+      "Cell",
+      "Serene",
+      "SoftMmb",
+      "GrandPno",
+      "OldPiano",
+      "eKalimba",
+      "Chime",
+      "ThumbPno",
+      "ToyTrain",
+      "Lonely",
+      "TinyWind",
+      "PopEcho",
+      "PopStr",
+      "Maple",
+      "Floating",
+      "NMCanon",
+      "PeekTone",
+      "SonarPad",
+      "DullBeep",
+      "SnapStr",
+      "PizzStr",
+      "PowerPop",
+      "DonPiyo",
+      "MetalHit",
+      "BublEcho",
+      "Pico",
+      "LightPop",
+      "RainDrop",
+      "TreeFrog",
+      "Squeeze",
+      "TinBox",
+      "SteelDrm",
+      "Square",
+      "Quasar",
+      "BeanBag",
+      "TipToe",
+      "Gemini",
+      "Apollo",
+      "Hexagon",
+      "Centi",
+      "Deca",
+      "Hect",
+      "Walnut",
+      "Pong",
+      "BuzOrgan",
+      "PopOrgan",
+      "DropEcho",
+      "Delta",
+      "Marble",
+      "PinBall",
+      "Vibes",
+      "SineMmb",
+      "Harp",
+      "Stuffy",
+      "Sulky",
+      "Log",
+      "El.Grand",
+      "Tsugumi",
+      "Trickle",
+      "MayFly",
+      "Moth",
+      "GlasPerc",
+      "Frog",
+      "Children",
+      "Pierrot",
+      "Ukulet",
+      "Neutrino",
+      "CosmoRay",
+      "ChitChat",
+      "RayDrop",
+      "Ozone",
+      "Oak",
+      "Awake",
+      "Epoxy",
+      "Xylophon",
+      "Marimba",
+      "SoftFoot",
+      "PopUP",
+      "Helium",
+      "TinyBell",
+      "PopVibes",
+      "Balimba"
+    ],
+    "programs": []
+  },
+  "name": "TENORI-ON Plucks",
+  "notes": {
+    "range": {
+      "interval": 12,
+      "lower": 48,
+      "upper": 86
+    }
+  },
+  "output": {
+    "bitDepth": "pcm16",
+    "format": "sfz",
+    "name": "TENORI-ON Plucks",
+    "sampleRate": 44100
+  },
+  "processing": {
+    "channels": "preserve",
+    "fadeInSeconds": 0,
+    "fadeOutSeconds": 0,
+    "grainSizeMilliseconds": 40,
+    "normalization": {
+      "off": {}
+    },
+    "pitchMode": "modern",
+    "trimSilence": true
+  },
+  "schemaVersion": 1,
+  "velocities": [
+    100
+  ]
+}

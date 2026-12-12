@@ -13,7 +13,7 @@ const guides = new Map(formatGroups.flatMap(group =>
   group.formats.map(format => [guidePath(format) + 'index.html', format])))
 const sitePages = [
   'index.html', 'changelog/index.html', 'compatibility/index.html', 'guides/index.html',
-  'support/index.html', 'privacy/index.html', ...guides.keys(),
+  'community-presets/index.html', 'support/index.html', 'privacy/index.html', ...guides.keys(),
 ]
 
 function escapeHtml(text) {

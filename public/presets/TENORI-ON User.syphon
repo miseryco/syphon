@@ -1,0 +1,89 @@
+{
+  "capture": {
+    "holdSeconds": 1,
+    "maximumSeconds": 2,
+    "minimumReleaseSeconds": 0.5,
+    "prerollSeconds": 0.2,
+    "quietSeconds": 0.5,
+    "renderMode": "offline",
+    "tempoBPM": 120
+  },
+  "input": {
+    "hardware": {
+      "_0": {
+        "inputChannels": [
+          0,
+          1
+        ],
+        "midiChannel": 1
+      }
+    }
+  },
+  "midi": {
+    "channels": [],
+    "controllers": [
+      {
+        "number": 91,
+        "values": [
+          0
+        ]
+      },
+      {
+        "number": 93,
+        "values": [
+          0
+        ]
+      }
+    ],
+    "patchGroups": [
+      {
+        "lsb": [
+          0
+        ],
+        "msb": [
+          63
+        ],
+        "programs": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "patchNames": [
+      "User1",
+      "User2",
+      "User3"
+    ],
+    "programs": []
+  },
+  "name": "TENORI-ON User",
+  "notes": {
+    "range": {
+      "interval": 1,
+      "lower": 60,
+      "upper": 75
+    }
+  },
+  "output": {
+    "bitDepth": "pcm16",
+    "format": "sfz",
+    "name": "TENORI-ON User",
+    "sampleRate": 44100
+  },
+  "processing": {
+    "channels": "preserve",
+    "fadeInSeconds": 0,
+    "fadeOutSeconds": 0,
+    "grainSizeMilliseconds": 40,
+    "normalization": {
+      "off": {}
+    },
+    "pitchMode": "modern",
+    "trimSilence": true
+  },
+  "schemaVersion": 1,
+  "velocities": [
+    100
+  ]
+}
