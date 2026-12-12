@@ -1,6 +1,6 @@
 {
   "capture": {
-    "holdSeconds": 2.5,
+    "holdSeconds": 1,
     "maximumSeconds": 4,
     "minimumReleaseSeconds": 0.5,
     "prerollSeconds": 0.2,
