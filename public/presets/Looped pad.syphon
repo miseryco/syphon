@@ -1,0 +1,54 @@
+{
+  "capture": {
+    "holdSeconds": 4,
+    "maximumSeconds": 14,
+    "minimumReleaseSeconds": 0.5,
+    "prerollSeconds": 0.25,
+    "quietSeconds": 0.5,
+    "renderMode": "offline",
+    "tempoBPM": 120
+  },
+  "input": {
+    "hardware": {
+      "_0": {
+        "inputChannels": [
+          0,
+          1
+        ],
+        "midiChannel": 1
+      }
+    }
+  },
+  "name": "Looped pad",
+  "notes": {
+    "range": {
+      "interval": 6,
+      "lower": 36,
+      "upper": 84
+    }
+  },
+  "output": {
+    "bitDepth": "pcm24",
+    "format": "sfz",
+    "name": "Looped pad",
+    "sampleRate": 48000
+  },
+  "processing": {
+    "channels": "preserve",
+    "fadeInSeconds": 0,
+    "fadeOutSeconds": 0,
+    "grainSizeMilliseconds": 40,
+    "loop": {
+      "mode": "automatic"
+    },
+    "normalization": {
+      "off": {}
+    },
+    "pitchMode": "modern",
+    "trimSilence": true
+  },
+  "schemaVersion": 1,
+  "velocities": [
+    96
+  ]
+}

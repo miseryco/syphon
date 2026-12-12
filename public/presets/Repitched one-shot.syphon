@@ -1,0 +1,45 @@
+{
+  "capture": {
+    "holdSeconds": 2,
+    "maximumSeconds": 12,
+    "minimumReleaseSeconds": 0.5,
+    "prerollSeconds": 0.25,
+    "quietSeconds": 0.5,
+    "renderMode": "offline",
+    "tempoBPM": 120
+  },
+  "input": {
+    "audioFile": {
+      "rootNote": 60
+    }
+  },
+  "name": "Repitched one-shot",
+  "notes": {
+    "range": {
+      "interval": 1,
+      "lower": 48,
+      "upper": 72
+    }
+  },
+  "output": {
+    "bitDepth": "pcm24",
+    "format": "wav",
+    "name": "Repitched one-shot",
+    "sampleRate": 48000
+  },
+  "processing": {
+    "channels": "preserve",
+    "fadeInSeconds": 0,
+    "fadeOutSeconds": 0,
+    "grainSizeMilliseconds": 40,
+    "normalization": {
+      "off": {}
+    },
+    "pitchMode": "repitch",
+    "trimSilence": true
+  },
+  "schemaVersion": 1,
+  "velocities": [
+    100
+  ]
+}

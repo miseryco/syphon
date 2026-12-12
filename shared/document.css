@@ -26,10 +26,21 @@
 .guide-directory a { display: inline-block; padding: .42rem 0; color: var(--rust); font: 400 1.03rem/1.5 system-ui, -apple-system, sans-serif; }
 .guide-directory a:hover { color: var(--ink); }
 .document-section .preset-credit { margin-top: .35rem; color: var(--muted); }
+.preset-categories { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1rem; }
+.preset-categories a { padding-block: .45rem; color: var(--rust); font: 400 1rem/1.5 system-ui, -apple-system, sans-serif; }
 .preset-downloads { margin: 0; font: 400 1.03rem/1.5 system-ui, -apple-system, sans-serif; }
 .preset-downloads dt { font-weight: 600; }
 .preset-downloads dd { margin: .15rem 0 0; }
 .preset-downloads dt ~ dt { margin-top: 1rem; }
+.document-section .preset-setup { margin-top: .65rem; color: var(--muted); }
+.note-map { margin-top: .2rem; font-size: .94rem; }
+.note-map summary { width: fit-content; padding-block: .25rem; color: var(--muted); cursor: pointer; }
+.note-map summary:hover { color: var(--ink); }
+.note-map summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.note-map table { width: 100%; max-width: 26rem; margin: .4rem 0 .65rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.note-map th, .note-map td { padding: .2rem .7rem .2rem 0; text-align: start; }
+.note-map thead { border-bottom: 1px solid var(--rule); }
+.note-map tbody th { font-weight: 400; }
 @media (max-width: 680px) {
   .document-section { grid-template-columns: minmax(0, 1fr); gap: .7rem; padding: 1.65rem 0; }
   .guide-directory { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }

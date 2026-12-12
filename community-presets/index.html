@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f1e6">
-  <meta name="description" content="Download community capture presets for Syphon, including four sets for sampling the Yamaha TENORI-ON.">
+  <meta name="description" content="Download community capture presets for Syphon, with general-purpose sampling setups, drum-machine MIDI note maps and Yamaha TENORI-ON presets.">
   <title>Community presets | Syphon</title>
   <link rel="canonical" href="https://misery.co/syphon/community-presets/">
   <!-- include favicons -->
@@ -24,7 +24,159 @@
       <header class="document-hero">
         <h1>Community presets</h1>
         <p>Download capture settings for your instrument. Drag any of these presets into Syphon to apply their settings. To share a preset of your own, email <a href="mailto:syphon@misery.co">syphon@misery.co</a>.</p>
+        <nav class="preset-categories" aria-label="Preset categories">
+          <a href="#general-use">General use</a>
+          <a href="#drum-machines">Drum machines</a>
+          <a href="#tenori-on">Yamaha TENORI-ON</a>
+        </nav>
       </header>
+      <section class="document-section" aria-labelledby="general-use">
+        <div>
+          <h2 id="general-use">General use</h2>
+          <p class="preset-setup">The three synth presets sample your current patch on MIDI channel 1.</p>
+        </div>
+        <dl class="preset-downloads">
+          <dt><a download href="%BASE_URL%presets/Quick%20multisample.syphon">Quick multisample</a></dt>
+          <dd>Cover four octaves with nine recordings of a MIDI synth. A good starting point for plucks and short leads.</dd>
+          <dt><a download href="%BASE_URL%presets/Velocity-layered%20keys.syphon">Velocity-layered keys</a></dt>
+          <dd>Sample every minor third at velocities 48, 88 and 120. The 51 recordings make a four-octave SFZ instrument.</dd>
+          <dt><a download href="%BASE_URL%presets/Looped%20pad.syphon">Looped pad</a></dt>
+          <dd>Hold each of nine notes for four seconds. Automatic looping builds a sustained SFZ instrument from the recordings.</dd>
+          <dt><a download href="%BASE_URL%presets/Repitched%20one-shot.syphon">Repitched one-shot</a></dt>
+          <dd>Turn one audio file into 25 WAVs, one per semitone across two octaves. Set the original note of your recording. Higher notes play faster and lower notes play slower.</dd>
+          <dt><a download href="%BASE_URL%presets/General%20MIDI%20percussion.syphon">General MIDI percussion</a></dt>
+          <dd>Sample all 47 percussion keys on MIDI channel 10 into an SFZ kit, from acoustic bass drum (35) to open triangle (81). <a href="https://www.cs.cmu.edu/~music/cmp/archives/cmsip/readings/GMSpecs_PercMap.htm">General MIDI key map</a>.</dd>
+        </dl>
+      </section>
+      <section class="document-section" aria-labelledby="drum-machines">
+        <div>
+          <h2 id="drum-machines">Drum machines</h2>
+          <p class="preset-setup">Set your machine to receive on MIDI channel 10 and choose its MIDI port and audio input in Syphon. Each hit is saved as a WAV.</p>
+        </div>
+        <dl class="preset-downloads">
+          <dt><a download href="%BASE_URL%presets/Alesis%20SR-16.syphon">Alesis SR-16</a></dt>
+          <dd>
+            Capture the 12 pads of the selected drum set. On the SR-16, enable Drum In and use the Normal note map.
+            <details class="note-map">
+              <summary aria-label="Alesis SR-16 MIDI note map">MIDI note map</summary>
+              <table aria-label="Alesis SR-16 factory MIDI notes">
+                <thead><tr><th scope="col">Voice</th><th scope="col">MIDI note</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Kick</th><td>36</td></tr>
+                  <tr><th scope="row">Snare</th><td>38</td></tr>
+                  <tr><th scope="row">Claps</th><td>39</td></tr>
+                  <tr><th scope="row">Tom 3</th><td>41</td></tr>
+                  <tr><th scope="row">Closed hi-hat</th><td>42</td></tr>
+                  <tr><th scope="row">Tom 2</th><td>45</td></tr>
+                  <tr><th scope="row">Open hi-hat</th><td>46</td></tr>
+                  <tr><th scope="row">Tom 1</th><td>48</td></tr>
+                  <tr><th scope="row">Crash</th><td>49</td></tr>
+                  <tr><th scope="row">Ride</th><td>51</td></tr>
+                  <tr><th scope="row">Percussion 1</th><td>65</td></tr>
+                  <tr><th scope="row">Percussion 2</th><td>67</td></tr>
+                </tbody>
+              </table>
+              <a href="https://www.alesis.com/rscdn/920/documents/SR16%20Reference%20Rev%20C.pdf#page=48">Alesis reference manual, p. 44</a>
+            </details>
+          </dd>
+          <dt><a download href="%BASE_URL%presets/Arturia%20DrumBrute.syphon">Arturia DrumBrute</a></dt>
+          <dd>
+            Capture all 17 sounds, including both kicks and the reverse cymbal, at velocities 64 and 127.
+            <details class="note-map">
+              <summary aria-label="Arturia DrumBrute MIDI note map">MIDI note map</summary>
+              <table aria-label="Arturia DrumBrute factory MIDI notes">
+                <thead><tr><th scope="col">Voice</th><th scope="col">MIDI note</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Kick 1</th><td>36</td></tr>
+                  <tr><th scope="row">Kick 2</th><td>37</td></tr>
+                  <tr><th scope="row">Snare</th><td>38</td></tr>
+                  <tr><th scope="row">Clap</th><td>39</td></tr>
+                  <tr><th scope="row">Rim</th><td>40</td></tr>
+                  <tr><th scope="row">Claves</th><td>41</td></tr>
+                  <tr><th scope="row">Closed hi-hat</th><td>42</td></tr>
+                  <tr><th scope="row">Open hi-hat</th><td>43</td></tr>
+                  <tr><th scope="row">High conga</th><td>44</td></tr>
+                  <tr><th scope="row">High tom</th><td>45</td></tr>
+                  <tr><th scope="row">Low conga</th><td>46</td></tr>
+                  <tr><th scope="row">Low tom</th><td>47</td></tr>
+                  <tr><th scope="row">Cymbal</th><td>48</td></tr>
+                  <tr><th scope="row">Reverse cymbal</th><td>49</td></tr>
+                  <tr><th scope="row">Maracas</th><td>50</td></tr>
+                  <tr><th scope="row">Tambourine</th><td>51</td></tr>
+                  <tr><th scope="row">Zap</th><td>52</td></tr>
+                </tbody>
+              </table>
+              <a href="https://dl.arturia.net/products/drumbrute/manual/DrumBrute_Manual_1_2_EN.pdf#page=78">Arturia user manual, p. 73</a>
+            </details>
+          </dd>
+          <dt><a download href="%BASE_URL%presets/Arturia%20DrumBrute%20Impact.syphon">Arturia DrumBrute Impact</a></dt>
+          <dd>
+            Capture the 10 drum sounds and their nine Color variations at velocities 64 and 127.
+            <details class="note-map">
+              <summary aria-label="Arturia DrumBrute Impact MIDI note map">MIDI note map</summary>
+              <table aria-label="Arturia DrumBrute Impact factory MIDI notes">
+                <thead><tr><th scope="col">Voice</th><th scope="col">MIDI note</th><th scope="col">Color note</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Kick</th><td>36</td><td>48</td></tr>
+                  <tr><th scope="row">Snare 1</th><td>37</td><td>49</td></tr>
+                  <tr><th scope="row">Snare 2</th><td>38</td><td>50</td></tr>
+                  <tr><th scope="row">High tom</th><td>39</td><td>51</td></tr>
+                  <tr><th scope="row">Low tom</th><td>40</td><td>52</td></tr>
+                  <tr><th scope="row">Cymbal</th><td>41</td><td>53</td></tr>
+                  <tr><th scope="row">Cowbell</th><td>42</td><td>—</td></tr>
+                  <tr><th scope="row">Closed hi-hat</th><td>43</td><td>55</td></tr>
+                  <tr><th scope="row">Open hi-hat</th><td>44</td><td>56</td></tr>
+                  <tr><th scope="row">FM drum</th><td>45</td><td>57</td></tr>
+                </tbody>
+              </table>
+              <a href="https://dl.arturia.net/products/drumbrute-impact/manual/drumbrute-impact_Manual_1_0_EN.pdf#page=104">Arturia user manual, p. 99</a>
+            </details>
+          </dd>
+          <dt><a download href="%BASE_URL%presets/Roland%20TR-6S.syphon">Roland TR-6S</a></dt>
+          <dd>
+            Record the six tracks of the current kit using their primary MIDI notes.
+            <details class="note-map">
+              <summary aria-label="Roland TR-6S MIDI note map">MIDI note map</summary>
+              <table aria-label="Roland TR-6S factory MIDI notes">
+                <thead><tr><th scope="col">Voice</th><th scope="col">MIDI note</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Bass drum</th><td>36</td></tr>
+                  <tr><th scope="row">Snare drum</th><td>38</td></tr>
+                  <tr><th scope="row">Hand clap</th><td>39</td></tr>
+                  <tr><th scope="row">Closed hi-hat</th><td>42</td></tr>
+                  <tr><th scope="row">Low tom</th><td>43</td></tr>
+                  <tr><th scope="row">Open hi-hat</th><td>46</td></tr>
+                </tbody>
+              </table>
+              <a href="https://static.roland.com/assets/media/pdf/TR-6S_MIDIImpleChart_eng01_W.pdf">Roland TR-6S MIDI chart</a>
+            </details>
+          </dd>
+          <dt><a download href="%BASE_URL%presets/Roland%20TR-8S.syphon">Roland TR-8S</a></dt>
+          <dd>
+            Record the 11 tracks of the current kit using their primary MIDI notes, from bass drum to ride cymbal.
+            <details class="note-map">
+              <summary aria-label="Roland TR-8S MIDI note map">MIDI note map</summary>
+              <table aria-label="Roland TR-8S factory MIDI notes">
+                <thead><tr><th scope="col">Voice</th><th scope="col">MIDI note</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Bass drum</th><td>36</td></tr>
+                  <tr><th scope="row">Rim shot</th><td>37</td></tr>
+                  <tr><th scope="row">Snare drum</th><td>38</td></tr>
+                  <tr><th scope="row">Hand clap</th><td>39</td></tr>
+                  <tr><th scope="row">Closed hi-hat</th><td>42</td></tr>
+                  <tr><th scope="row">Low tom</th><td>43</td></tr>
+                  <tr><th scope="row">Open hi-hat</th><td>46</td></tr>
+                  <tr><th scope="row">Mid tom</th><td>47</td></tr>
+                  <tr><th scope="row">Crash cymbal</th><td>49</td></tr>
+                  <tr><th scope="row">High tom</th><td>50</td></tr>
+                  <tr><th scope="row">Ride cymbal</th><td>51</td></tr>
+                </tbody>
+              </table>
+              <a href="https://static.roland.com/assets/media/pdf/TR-8S_MIDIImpleChart_eng03_W.pdf">Roland TR-8S MIDI chart</a>
+            </details>
+          </dd>
+        </dl>
+      </section>
       <section class="document-section" aria-labelledby="tenori-on">
         <div>
           <h2 id="tenori-on">Yamaha TENORI-ON</h2>

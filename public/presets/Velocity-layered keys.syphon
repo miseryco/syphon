@@ -1,0 +1,53 @@
+{
+  "capture": {
+    "holdSeconds": 3,
+    "maximumSeconds": 12,
+    "minimumReleaseSeconds": 0.5,
+    "prerollSeconds": 0.25,
+    "quietSeconds": 0.5,
+    "renderMode": "offline",
+    "tempoBPM": 120
+  },
+  "input": {
+    "hardware": {
+      "_0": {
+        "inputChannels": [
+          0,
+          1
+        ],
+        "midiChannel": 1
+      }
+    }
+  },
+  "name": "Velocity-layered keys",
+  "notes": {
+    "range": {
+      "interval": 3,
+      "lower": 36,
+      "upper": 84
+    }
+  },
+  "output": {
+    "bitDepth": "pcm24",
+    "format": "sfz",
+    "name": "Velocity-layered keys",
+    "sampleRate": 48000
+  },
+  "processing": {
+    "channels": "preserve",
+    "fadeInSeconds": 0,
+    "fadeOutSeconds": 0,
+    "grainSizeMilliseconds": 40,
+    "normalization": {
+      "off": {}
+    },
+    "pitchMode": "modern",
+    "trimSilence": true
+  },
+  "schemaVersion": 1,
+  "velocities": [
+    48,
+    88,
+    120
+  ]
+}
