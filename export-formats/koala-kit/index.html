@@ -1,0 +1,25 @@
+<section class="document-section">
+  <h2>Make a pad bank</h2>
+  <div>
+    <ol>
+      <li>Load your source and choose up to 16 notes under <strong>Notes</strong>. For a plug-in or MIDI device, choose the velocity you want for your one-shots. Use <strong>Preview</strong> to listen to a note.</li>
+      <li>In <strong>Output → Format</strong>, choose <strong>Koala Kit</strong>, then choose <strong>Generate</strong>. Use <strong>Show in Finder</strong> or <strong>Show in Files</strong> to find the <code>.kit</code> file. Each MIDI variation gets its own kit with the audio inside.</li>
+    </ol>
+  </div>
+</section>
+<section class="document-section">
+  <h2>Load it in Koala</h2>
+  <div>
+    <ol>
+      <li>Save your song and switch to an empty bank in Koala. Opening a kit replaces the samples in the current bank.</li>
+      <li>Open the intact <code>.kit</code> in Koala from Files or the share sheet. On desktop you can drag the file onto Koala. Tap the pads to check that the labels match and the sounds play in the expected order.</li>
+    </ol>
+    <p><a href="https://koalasampler.com/developer/kit-format/">Koala’s kit format guide</a>.</p>
+  </div>
+</section>
+<section class="document-section">
+  <h2>Pad limits</h2>
+  <div>
+    <p>One kit fills up to 16 pads in capture order, from the lowest selected note to the highest. Syphon keeps the first selected velocity and one round. Pads play at their recorded pitch as one-shots, with silent or missing takes leaving their pads empty.</p>
+  </div>
+</section>

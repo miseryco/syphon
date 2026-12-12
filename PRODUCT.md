@@ -2,7 +2,7 @@
 
 ## Product and audience
 
-Syphon turns synth patches into playable sampled instruments on Mac (Apple silicon or Intel, macOS 14+), iPhone and iPad (iOS or iPadOS 17+). Sources include installed plug-ins (Audio Units and VST3 on Mac, AUv3 on mobile), MIDI hardware with an audio return, and imported audio. It writes WAV and AIFF samples and maps instruments for SFZ and Decent Sampler.
+Syphon turns synth patches into playable sampled instruments on Mac (Apple silicon or Intel, macOS 14+), iPhone and iPad (iOS or iPadOS 17+). Sources include installed plug-ins (Audio Units and VST3 on Mac, AUv3 on mobile), MIDI hardware with an audio return, and imported audio. The site describes the 14 bundled export formats in Syphon 1.1. WAV, AIFF, SFZ and Decent Sampler appear in the Format menu by default. Users can enable ten additional formats in Settings → Files → Show in Format menu.
 
 ## Marketing language
 
@@ -14,7 +14,7 @@ Choose landing-page examples for what a musician can hear or make. The mobile ex
 
 ## Evidence
 
-The Mac screenshots show four velocity layers at C4, the TENORI-ON MIDI patch list and the sustain loop editor. The iPhone and iPad screenshots are simulator captures of note selection and audio-file resampling.
+The Mac screenshots show four velocity layers at C4, the TENORI-ON MIDI patch list and the sustain loop editor. The iPhone screenshots are simulator captures of note selection and the export format settings. The iPad screenshot comes from an iPad Pro with the Sunrizer synth loaded. Its drawer layout was made for the picture: the released app opens a plug-in’s controls full screen.
 
 ## Action
 

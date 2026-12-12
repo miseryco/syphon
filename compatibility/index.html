@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e6">
+  <meta name="description" content="Check Syphon 1.1 system requirements, supported plug-ins and audio sources, MIDI hardware connections, and sampler export compatibility.">
+  <title>Compatibility • Syphon</title>
+  <link rel="canonical" href="https://misery.co/syphon/compatibility/">
+  <!-- include favicons -->
+  <link rel="preload" href="../assets/fonts/henrietta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../booklet.css">
+  <link rel="stylesheet" href="../shared/document.css">
+</head>
+<body class="booklet document">
+  <a href="#main" class="skip">Skip to content</a>
+  <div class="sheet">
+    <header class="masthead">
+      <a class="wordmark" href="%BASE_URL%" aria-label="Syphon home">Syphon</a>
+      <a class="features-link" href="%BASE_URL%guides/">Guides</a>
+    </header>
+    <main id="main" tabindex="-1">
+      <header class="document-hero">
+        <h1>Compatibility</h1>
+        <p>Check what you can sample in Syphon&nbsp;1.1 and where you can play the results.</p>
+      </header>
+      <section class="document-section" id="system" aria-labelledby="system-title">
+        <h2 id="system-title">System requirements</h2>
+        <div>
+          <p><strong>Mac</strong> requires macOS 14 or later. The same app runs on Apple silicon and Intel Macs.</p>
+          <p><strong>iPhone</strong> requires iOS 17 or later. <strong>iPad</strong> requires iPadOS 17 or later.</p>
+        </div>
+      </section>
+      <section class="document-section" id="plugins" aria-labelledby="plugins-title">
+        <h2 id="plugins-title">Plug-in instruments</h2>
+        <div>
+          <p><strong>Mac</strong> hosts AUv2, AUv3 and VST3 instruments. On Apple silicon, a VST3 needs a native Apple silicon build. If an older instrument is missing from the picker, check whether its maker offers an updated VST3 or an Audio Unit.</p>
+          <p><strong>iPhone and iPad</strong> host installed AUv3 instrument extensions. Check that the synth’s developer provides an AUv3 instrument for your device.</p>
+          <p>Syphon captures the main mono or stereo output of an instrument. In the Mac App Store edition, sandbox restrictions can affect a VST3’s access to external libraries or licensing services. If a patch loads silently, check its library access and audition it in the plug-in editor. <a href="%BASE_URL%support/#plugins">Troubleshoot plug-ins</a>.</p>
+        </div>
+      </section>
+      <section class="document-section" id="hardware" aria-labelledby="hardware-title">
+        <h2 id="hardware-title">MIDI hardware</h2>
+        <p>Connect a MIDI path to the synth and an audio path back to Syphon. Use the synth’s USB audio connection if it sends audio, or route its audio outputs to an interface. On iPhone and iPad, you can pair a Bluetooth MIDI instrument from the <strong>MIDI destination</strong> menu. Choose the <strong>Audio input</strong> and check the meter before recording. <a href="%BASE_URL%support/#hardware">Set up a hardware synth</a>.</p>
+      </section>
+      <section class="document-section" id="audio-files" aria-labelledby="audio-files-title">
+        <h2 id="audio-files-title">Audio files</h2>
+        <p>Choose a mono or stereo recording in a format your device can read, such as WAV or AIFF. In <strong>Audio File</strong>, set <strong>Original note</strong> to the pitch of the recording so Syphon can transpose it to the notes you choose.</p>
+      </section>
+      <section class="document-section" id="exports" aria-labelledby="exports-title">
+        <h2 id="exports-title">Export destinations</h2>
+        <div>
+          <p>Mac, iPhone and iPad can generate the same 14 formats. Choose WAV or AIFF for individual samples, or choose the format your sampler reads to carry over the mapping it supports. WAV, AIFF, SFZ and Decent Sampler appear in the format menu by default. Turn on additional formats in <strong>Settings → Files → Show in Format menu</strong>.</p>
+          <p>Check the destination before recording a full set. For example, Live needs an authorized <strong>Sampler</strong> device to open Syphon’s <code>.adv</code> preset, and Syphon’s OP-1 exports target the original OP-1. <a href="%BASE_URL%guides/">Find the guide for your sampler</a>.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- include footer -->
+</body>
+</html>

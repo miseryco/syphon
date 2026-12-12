@@ -1,0 +1,20 @@
+<section class="document-section" id="generate" aria-labelledby="generate-title">
+  <h2 id="generate-title">Generate an EXS24 instrument</h2>
+  <div>
+    <ol>
+      <li>Load your source in Syphon and choose the keys you want to capture under <strong>Notes</strong>. For a plug-in or MIDI device, choose your velocity layers and use <strong>Preview</strong> to check the sound.</li>
+      <li>Under <strong>Output → Format</strong>, choose <strong>Logic EXS24</strong>. If you capture multiple round robin takes, the exported instrument plays them in sequence.</li>
+      <li>Select <strong>Generate</strong>. Keep the <code>.exs</code> instrument and its <code>.wav</code> files together. Give the samples distinct names across your library so Logic can identify the right ones after a move.</li>
+    </ol>
+  </div>
+</section>
+<section class="document-section" id="load" aria-labelledby="load-title">
+  <h2 id="load-title">Load the instrument in Logic Pro</h2>
+  <div>
+    <ol>
+      <li>On a software instrument track, open <strong>Sampler</strong>. In the plug-in header, choose <strong>Setting → Load</strong> and open the <code>.exs</code> file. This loads the mapping and the envelope that lets a looped note play into its recorded tail after key-up.</li>
+      <li>Play notes across the mapping at different velocities. For a sustained patch, hold a note and listen through the release. If Logic asks for samples after a move, point it to the <code>.wav</code> files beside the <code>.exs</code>.</li>
+    </ol>
+    <p><a href="https://support.apple.com/en-gb/102060">Apple’s guide to opening EXS24 instruments</a>.</p>
+  </div>
+</section>

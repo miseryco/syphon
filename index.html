@@ -6,9 +6,10 @@
 		<meta name="theme-color" content="#2639a4" />
 		<meta
 			name="description"
-			content="Turn your synth patches and recordings into instruments for SFZ or Decent Sampler. Record whole banks with velocity layers and loop sustained sounds on Mac, iPhone and iPad."
+			content="Sample synth patches on Mac, iPhone and iPad. Export individual audio files, mapped instruments for Logic Pro and Ableton Live, or kits for Koala and the original OP-1."
 		/>
 		<title>Syphon • Automatic Sampler for Mac, iPhone and iPad</title>
+		<link rel="canonical" href="https://misery.co/syphon/" />
 		<!-- include favicons -->
 		<link rel="preload" href="./assets/fonts/henrietta.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="stylesheet" href="./shared/base.css" />
@@ -35,18 +36,18 @@
 					<div class="cover-rig" aria-hidden="true">
 						<img class="cable" src="/art/cover-cable.webp" width="900" height="1200" alt="" fetchpriority="high" />
 						<span class="pour">
-							<img src="/art/cover-pour.webp" width="160" height="175" alt="" />
+							<img src="/art/cover-pour.webp" width="160" height="195" alt="" />
 							<canvas
 								data-pour-loop
 								data-src="%BASE_URL%art/cover-pour-loop.webp"
-								data-frames="36"
-								data-columns="6"
-								data-fps="30"
+								data-frames="60"
+								data-columns="10"
+								data-fps="24"
 								width="160"
-								height="175"
+								height="195"
 							></canvas>
 						</span>
-						<span data-pool-impact></span>
+						<canvas data-cover-pool></canvas>
 					</div>
 				</div>
 				<div class="pool-surface">
@@ -57,7 +58,6 @@
 						</p>
 						<!-- include action -->
 					</div>
-					<canvas data-cover-pool aria-hidden="true"></canvas>
 				</div>
 			</div>
 			<div class="sheet">
@@ -144,7 +144,7 @@
 				</div>
 			</div>
 		</main>
-		<div class="sheet"><!-- include footer --></div>
+		<!-- include footer -->
 		<!-- include dialogs -->
 	</body>
 </html>

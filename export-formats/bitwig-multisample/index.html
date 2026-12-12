@@ -1,0 +1,20 @@
+<section class="document-section" id="generate" aria-labelledby="generate-title">
+  <h2 id="generate-title">Generate a multisample</h2>
+  <div>
+    <ol>
+      <li>Load your source in Syphon and choose the keys under <strong>Notes</strong>. For a plug-in or MIDI device, select the velocities you want to capture. Preview a sustained note if you plan to export loops.</li>
+      <li>Under <strong>Output → Format</strong>, choose <strong>Bitwig Multisample</strong>. You can capture multiple round robin takes for each zone. Bitwig chooses the playback order.</li>
+      <li>Select <strong>Generate</strong>. Each MIDI variation gets its own <code>.multisample</code> file with its samples and mapping inside. Copy that file intact when moving it to another computer.</li>
+    </ol>
+  </div>
+</section>
+<section class="document-section" id="load" aria-labelledby="load-title">
+  <h2 id="load-title">Open it in Bitwig Sampler</h2>
+  <div>
+    <ol>
+      <li>Make the export folder available in Bitwig’s browser as a sound content location. Open <strong>Sampler</strong> on an instrument track and choose the <code>.multisample</code> from <strong>Multi-samples</strong>.</li>
+      <li>Open the multisample editor and check the root notes and velocity zones. Repeat a note to hear the alternate takes, or hold a note to check its loop.</li>
+    </ol>
+    <p>The export includes sustain loops and omits separate recorded release triggers. <a href="https://www.bitwig.com/userguide/latest/browsers/">Bitwig’s guide to finding multisamples</a>.</p>
+  </div>
+</section>

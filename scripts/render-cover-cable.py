@@ -56,13 +56,22 @@ sides = core.data.polygons[-1].loop_total
 vertices = core.data.vertices
 centers = [(vertices[i].co + vertices[i+sides//2].co) / 2
            for i in range(0, len(vertices), sides)]
-path = centers[:931]
-direction = (path[-1] - path[-2]).normalized()
-cubic(path, path[-1] + .63 * direction, point(.220, .408, -.70), point(.220, .490, -.20))
+# Start the return bend early enough for the rear tube to clear the front
+# strand and carry its studio highlight smoothly through the crossing.
+splice = 865
+path = centers[:splice+1]
+direction = (centers[splice+1] - centers[splice-1]).normalized()
+cubic(path, path[-1] + 1.055 * direction, point(.222, .3865, -.834), point(.220, .490, -.20))
 cubic(path, point(.220, .640, .715), point(.500, .675, .52), point(.632, .715, .63))
 cubic(path, point(.700, .736, .687), point(.700, .776, .811), point(.700, .800, .88))
 lip = point(.700, .835, 1.16)
 cubic(path, point(.700, .814, .92), point(.700, .824, 1.06), lip, 36)
+
+# Lift the foreground coil through the crossing without changing its screen
+# position. The sixth-degree bump eases both slope and curvature at each end.
+for i in range(130, 221):
+    offset = (i - 175) / 45
+    path[i] = path[i] + .15 * (1 - offset**2)**3 * toward_viewer
 
 # Parallel transport keeps a circular cross section through the long, twisting sweep.
 frames = []
@@ -165,9 +174,9 @@ world.links.new(texcoords.outputs['Generated'], xyz.inputs[0])
 world.links.new(xyz.outputs['Z'], strength.inputs['Value'])
 world.links.new(strength.outputs['Result'], background.inputs['Strength'])
 
-# A blue card below the coil gives refracted rays their actual cover colour
-# through the open lip. The alpha channel still belongs entirely to the cable.
-bpy.ops.mesh.primitive_plane_add(size=5, location=point(.70, .84, -2))
+# Refracted rays see cobalt behind the whole coil, or the actual rear strand
+# at the crossing. The camera still sees a transparent background.
+bpy.ops.mesh.primitive_plane_add(size=20, location=point(.5, .5, -2.5))
 card = bpy.context.object
 card.name = 'Cover blue | refraction card'
 card.rotation_euler = camera.rotation_euler
@@ -207,5 +216,5 @@ with TemporaryDirectory(prefix='syphon-cover-cable-') as directory:
     scene.render.filepath = str(Path(directory) / 'cable.png')
     bpy.ops.render.render(write_still=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(['cwebp', '-quiet', '-q', '94', '-m', '6', '-alpha_q', '100',
+    subprocess.run(['cwebp', '-quiet', '-q', '91', '-m', '6', '-alpha_q', '100',
                     scene.render.filepath, '-o', str(args.output)], check=True)

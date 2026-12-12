@@ -1,0 +1,26 @@
+<section class="document-section">
+  <h2>Make a Sampler preset</h2>
+  <div>
+    <ol>
+      <li>Load your source and choose the pitches under <strong>Notes</strong>. For a plug-in or MIDI device, choose the velocities you want to play as layers. Use <strong>Preview</strong> to check the sound and any sustain loop.</li>
+      <li>In <strong>Output → Format</strong>, choose <strong>Drambo Sampler</strong>, then choose <strong>Generate</strong>. Use <strong>Show in Finder</strong> or <strong>Show in Files</strong> to find the output folder. It contains the <code>.drmodule</code> preset and its <code>.wav</code> samples, with one preset per MIDI variation.</li>
+    </ol>
+  </div>
+</section>
+<section class="document-section">
+  <h2>Load it in Drambo</h2>
+  <div>
+    <ol>
+      <li>Copy the whole output folder directly into Drambo’s <strong>Samples</strong> folder and keep its original name. For example, a folder named <code>Keys</code> belongs at <code>Samples/Keys/</code>. The preset looks for its audio at that location.</li>
+      <li>In the <strong>Sampler</strong> module’s <strong>Presets</strong> browser, choose <strong>Import file</strong>. Pick the <code>.drmodule</code> from the copied folder, then tap its name in the list to load it.</li>
+      <li>Play low and high notes, then vary how hard you play one key to check its velocity layers. If you exported a loop, hold a note through several repeats and listen again as you let go.</li>
+    </ol>
+    <p>If a preset opens with silent zones, check the name of the copied folder and its location inside Drambo’s Samples folder.</p>
+  </div>
+</section>
+<section class="document-section">
+  <h2>Mapping and release</h2>
+  <div>
+    <p>Each zone uses one take. Drambo applies one release envelope across the module, and a looped note fades through that envelope at key-up. Drambo calls MIDI note 60 C3, and Syphon uses the same note names while this format is selected.</p>
+  </div>
+</section>

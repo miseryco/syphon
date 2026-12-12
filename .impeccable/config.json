@@ -39,6 +39,15 @@
         ],
         "createdAt": "2026-11-21T00:45:08.103Z",
         "reason": "The user chose the Henrietta booklet with warm paper. The download page uses the same #f6f1e6 as its cover."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "shared/export-guide.html"
+        ],
+        "createdAt": "2026-12-12T01:24:43.231Z",
+        "reason": "The project’s DESIGN.md specifies warm paper for the booklet and its document pages. Export guides inherit the same #f6f1e6 surface as Support and Privacy."
       }
     ]
   }

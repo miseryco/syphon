@@ -7,6 +7,10 @@
   ascent-override: 100%; descent-override: 20%; line-gap-override: 20%;
 }
 .booklet {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   --surface: #f6f1e6;
   --ink: #302920;
   --muted: #655a4b;
@@ -19,6 +23,7 @@
   font-family: var(--display);
 }
 .sheet { width: min(1100px, 86%); margin: 0 auto; }
+.booklet > .footer { margin-top: auto; }
 .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 77px; }
 .wordmark { font-size: 2.1rem; letter-spacing: -.04em; line-height: 1; }
 .booklet .features-link { font-family: system-ui, -apple-system, sans-serif; }
@@ -58,22 +63,22 @@
   user-select: none;
 }
 .cover-rig .cable { position: relative; z-index: 1; width: 100%; height: 100%; }
-/* The pour is a 36-frame Blender loop, cropped at the waterline. The pool canvas
-   paints over its foot, so the stream enters the animated surface. */
-.cover-rig .pour {
+.cover-rig .pour, [data-cover-pool] {
   position: absolute;
-  z-index: 2;
   left: 70%;
-  bottom: 0;
-  height: calc(22.9% * 175 / 240);
-  aspect-ratio: 160 / 175;
   transform: translateX(-50%);
-  mask-image: linear-gradient(to bottom, transparent, black 4.1%);
+}
+/* The pool baseline is 175px down in the 195px sprite. */
+.cover-rig .pour {
+  z-index: 2;
+  bottom: calc(-22.9% * 20 / 240);
+  height: calc(22.9% * 195 / 240);
+  aspect-ratio: 160 / 195;
+  mask-image: linear-gradient(to bottom, transparent, black calc(4.1% * 175 / 195));
 }
 .pour img, .pour canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pour canvas, .pour[data-playing] img { visibility: hidden; }
 .pour[data-playing] canvas { visibility: visible; }
-[data-pool-impact] { position: absolute; left: 70%; bottom: 0; }
 .cover-brand {
   position: absolute;
   z-index: 2;
@@ -112,14 +117,19 @@
 .cta-statement { font: 400 clamp(1.55rem, 2.5vw, 2.1rem)/1.12 var(--display); letter-spacing: -.024em; text-wrap: balance; }
 .cta-detail { max-width: 54ch; margin-top: .85rem; font: 400 clamp(1.1rem, 1rem + .4vw, 1.32rem)/1.32 var(--display); }
 [data-cover-pool] {
-  position: absolute;
-  z-index: 2;
-  left: 0; top: -12px;
-  width: 100%; height: min(calc(100% + 12px), 342px);
+  z-index: 0;
+  top: calc(100% - 12px);
+  width: min(500px, 180%); height: 25px;
+  background: var(--cobalt);
+  /* Return the flat tips and bottom edge to the page before the canvas bounds. */
+  mask-image:
+    linear-gradient(to right, transparent 6px, black 18px calc(100% - 18px), transparent calc(100% - 6px)),
+    linear-gradient(to bottom, black calc(100% - 4px), transparent calc(100% - 3px));
+  mask-composite: intersect;
   pointer-events: none;
   visibility: hidden;
 }
-[data-pool-ready] { visibility: visible; }
+[data-cover-pool][data-pool-ready] { visibility: visible; }
 /* The two store links share the case and front bevel of a pair of instrument keys.
    Each link and its bevel stay put; the face sinks onto the bevel on its own
    compositor layer, so the label is rasterized once and never repainted. */
@@ -242,8 +252,10 @@
 @media (prefers-reduced-motion: reduce) {
   .key-face, .key-face::before, .key-face::after { transition: none; }
 }
-.closing-action .store-actions { max-width: 21.5rem; }
-.closing-action p { margin-top: 1.25rem; font: 400 1rem/1.5 system-ui, -apple-system, sans-serif; color: var(--muted); }
+.closing-action { padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem); }
+.closing-action .store-actions { max-width: 21.5rem; margin-inline: auto; }
+.closing-action p { margin-top: 1.25rem; text-align: center; font: 400 1rem/1.5 system-ui, -apple-system, sans-serif; color: var(--muted); }
+.closing-action p a { display: inline-block; }
 .closing-action p:target { color: var(--ink); }
 .sources {
   position: relative;
@@ -265,24 +277,26 @@
 .specimen h2 { font-size: 1.55rem; line-height: 1.14; letter-spacing: -.018em; }
 .specimen p { max-width: 27ch; margin-top: .4rem; color: var(--muted); font-family: system-ui, -apple-system, sans-serif; line-height: 1.42; font-size: 1rem; }
 .booklet .feature { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: 8%; padding: clamp(2.4rem, 5vw, 4.4rem) 1.5%; }
-.booklet .feature h2, .booklet .finishing h2 { font-size: clamp(2.1rem, 3.7vw, 3.45rem); line-height: 1.04; letter-spacing: -.035em; }
+.booklet .feature h2 { font-size: clamp(2.1rem, 3.7vw, 3.45rem); line-height: 1.04; letter-spacing: -.035em; }
 .booklet .feature p { margin-top: .9rem; font-size: 1.25rem; line-height: 1.34; }
+.booklet .feature .processing-note { color: var(--muted); font: 400 1rem/1.48 system-ui, -apple-system, sans-serif; }
 .booklet .feature-list { margin-top: 1.15rem; }
 .booklet .feature-list > div + div { margin-top: .7rem; }
-.booklet .feature-list dt, .booklet .finish-list dt { color: var(--rust); font-size: 1.2rem; line-height: 1.25; }
+.booklet .feature-list dt { color: var(--rust); font-size: 1.2rem; line-height: 1.25; }
 .booklet .feature-list dd { margin-top: .12rem; }
-.booklet .feature-list dd, .booklet .finish-list dd { color: var(--ink); font: 400 1rem/1.48 system-ui, -apple-system, sans-serif; }
+.booklet .feature-list dd { color: var(--ink); font: 400 1rem/1.48 system-ui, -apple-system, sans-serif; }
 .booklet .window { border-radius: 6px; box-shadow: 1px 5px 12px rgb(58 44 28 / 12%); }
 .booklet .patches { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .booklet .patches .feature-text { grid-column: 2; grid-row: 1; }
 .booklet .patches .capture { grid-column: 1; grid-row: 1; max-width: 17.5rem; justify-self: center; }
 .touch-captures { display: grid; grid-template-columns: 28fr 72fr; align-items: end; gap: 5%; width: 100%; max-width: 31rem; justify-self: center; }
-.touch-captures img { width: 100%; height: auto; }
-.booklet .finishing { padding: 2.3rem 1.5% 2.7rem; }
-.booklet .finishing h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
-.booklet .finish-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%; margin-top: 1.45rem; }
-.booklet .finish-list dd { margin-top: .36rem; }
-.closing-action { padding: 0 1.5% 2.5rem; }
+.touch-captures img, .formats .capture img { width: 100%; height: auto; }
+.booklet .formats .capture { max-width: 17.5rem; justify-self: center; }
+@media (width > 700px) {
+  .booklet .touch { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+  .touch-captures { order: -1; }
+}
+#export-formats { scroll-margin-top: 2rem; }
 @media (max-width: 900px) {
   .cover-stage { padding-block: 1.16em .79em; }
   .cover-brand { margin-top: 1rem; }
@@ -319,7 +333,4 @@
   .booklet .feature, .booklet .patches { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; padding: 2.1rem 0 1.65rem; }
   .booklet .patches .feature-text, .booklet .patches .capture { grid-column: auto; grid-row: auto; }
   .booklet .patches .capture { justify-self: start; }
-  .booklet .finishing { padding: 2rem 0; }
-  .closing-action { padding: 0 0 2rem; }
-  .booklet .finish-list { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 }

@@ -1,4 +1,4 @@
-"""Prepare website images from the Mac Store captures and iOS simulator tours."""
+"""Prepare website images from the Mac, iPhone and iPad captures."""
 import argparse
 import io
 from pathlib import Path
@@ -16,9 +16,18 @@ output.mkdir(exist_ok=True)
 SRGB = ImageCms.createProfile('sRGB')
 
 
+# Captures too detailed for lossless files, with the WebP quality each one uses.
+LOSSY = {'ipad': 90}
+
+
+def save_capture(image, filename, quality=None):
+    # In lossless mode, quality controls compression effort.
+    image.save(output / filename, lossless=quality is None, quality=quality or 100, method=6, exact=True)
+
+
 def to_srgb(image):
     """A Mac window capture carries the display's colour profile, and the WebP files carry
-    none, so its colours are converted to sRGB here. Simulator captures are sRGB already."""
+    none, so its colours are converted to sRGB here. The iPhone and iPad captures are sRGB already."""
     profile = image.info.get('icc_profile')
     if not profile:
         return image
@@ -41,13 +50,25 @@ screens = [
 for name, path, bounds in screens:
     with Image.open(path) as source:
         image = to_srgb(source)
-        image.save(output / f'{name}-window.webp', lossless=True, method=6)
-        image.crop(bounds).save(output / f'{name}.webp', lossless=True, method=6)
+        save_capture(image, f'{name}-window.webp')
+        save_capture(image.crop(bounds), f'{name}.webp')
 
 mobile = [
     ('iphone', mac / 'iphone-notes.png'),
-    ('ipad', mac / 'ipad-audio.png'),
+    ('ipad', mac / 'ipad-plugin.png'),
+    ('export-formats', mac / 'iphone-format-menu.png'),
 ]
 for name, path in mobile:
     with Image.open(path) as source:
-        to_srgb(source).save(output / f'{name}-window.webp', lossless=True, method=6)
+        save_capture(to_srgb(source), f'{name}-window.webp', LOSSY.get(name))
+
+# Transparent Mockuuups Studio exports of the iPhone and iPad captures, at the width each image needs.
+framed = [
+    ('iphone', mac / 'iphone-notes-framed.png', 485),
+    ('ipad', mac / 'ipad-plugin-framed.png', 1084),
+    ('export-formats', mac / 'iphone-format-menu-framed.png', 840),
+]
+for name, path, width in framed:
+    with Image.open(path) as source:
+        size = (width, round(source.height * width / source.width))
+        save_capture(source.resize(size, Image.Resampling.LANCZOS), f'{name}-device.webp', LOSSY.get(name))

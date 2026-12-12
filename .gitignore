@@ -2,4 +2,6 @@ node_modules/
 dist/
 .env.local
 .DS_Store
+.playwright-cli/
+__pycache__/
 /assets/fonts/*.woff2

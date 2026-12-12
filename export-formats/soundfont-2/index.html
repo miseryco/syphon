@@ -1,0 +1,20 @@
+<section class="document-section" id="generate" aria-labelledby="generate-title">
+  <h2 id="generate-title">Generate a SoundFont bank</h2>
+  <div>
+    <ol>
+      <li>Load your source in Syphon. Under <strong>Notes</strong>, choose the keys to capture. For a plug-in or MIDI device, set multiple velocities if you want the sound to change with playing intensity.</li>
+      <li>Under <strong>Output → Format</strong>, choose <strong>SoundFont 2</strong>. Choose 16-bit PCM for an SF2.01 bank or 24-bit PCM for SF2.04. SoundFont keeps one take per key and velocity zone.</li>
+      <li>Select <strong>Generate</strong>. All MIDI variations become presets in one <code>.sf2</code> bank, with the samples embedded in the file.</li>
+    </ol>
+  </div>
+</section>
+<section class="document-section" id="load" aria-labelledby="load-title">
+  <h2 id="load-title">Play the bank in a SoundFont player</h2>
+  <div>
+    <ol>
+      <li>Open the <code>.sf2</code> file in a SoundFont 2 player. With FluidSynth, for example, run <code>fluidsynth Bank.sf2</code> from the export folder, using your bank’s filename.</li>
+      <li>Choose the preset by name or by its bank and program number. The first preset uses bank 0 and program 0. Play notes softly and firmly to check the layers, and hold a note to check any sustain loop.</li>
+    </ol>
+    <p>If your player has trouble with a 24-bit bank, generate a 16-bit copy. Both depths were checked with FluidSynth. <a href="https://www.fluidsynth.org/wiki/UserManual/">FluidSynth’s guide to loading banks and selecting presets</a>.</p>
+  </div>
+</section>
