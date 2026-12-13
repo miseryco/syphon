@@ -24,6 +24,18 @@ The download page is in `community-presets/index.html`. The files under `public/
 
 For the TENORI-ON set, rileyjshaw recorded all 239 normal voices at MIDI note 60 and velocity 100, with a ten-second hold. Each WAV includes release time. The split uses stereo RMS over 9.75–10.00 seconds after subtracting each channel’s mean. The lower quartile across recordings measured −86.88 dBFS (interface noise). Signals at least twice that RMS (−80.86 dBFS) went into Pads, including long decays still above the threshold. The remaining voices went into Plucks. The [Yamaha voice list](https://jp.yamaha.com/files/download/other_assets/4/314164/tnrw_tnro_en_om_a0.pdf#page=119) gives the separate kit and user program addresses.
 
+## Link previews
+
+The build adds the tags in `shared/share-card.html` to every page in the sitemap, filled from the page’s own title, description and canonical URL. Their image is `public/art/share-card.png`. Its source, `scripts/share-card.html`, lays out the cover at 1200 × 630 with the site’s stylesheets and artwork. Render it again with Google Chrome after a change to the cover:
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --user-data-dir="$(mktemp -d)" \
+  --hide-scrollbars --force-color-profile=srgb --window-size=1200,630 \
+  --screenshot="$PWD/public/art/share-card.png" "file://$PWD/scripts/share-card.html"
+```
+
+LinkedIn caches previews. After publishing a change, run the page through [Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it for new posts and messages.
+
 ## Publish
 
 A push to `main` in `miseryco/syphon` triggers GitHub Actions. The Pages workflow decrypts `assets/fonts/fonts.tar.gpg` with the repository secret `FONT_ARCHIVE_PASSPHRASE`, builds with Vite, and uploads `dist/`. The archive contains the Henrietta webfont subset. Git ignores the local WOFF2 file. The organization’s Pages domain supplies the project URL.

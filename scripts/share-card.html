@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Source for public/art/share-card.png. The render command is in the README under “Link previews”. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Syphon share card</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../booklet.css">
+  <style>
+    /* LinkedIn chat crops the card to 3:2 and some apps crop it to a square.
+       At 120px the lettering and cable stay inside the middle 630px. */
+    .opening { display: grid; grid-template-rows: 540px 90px; width: 1200px; }
+    .cover-stage { align-self: end; font-size: 120px; }
+    .cover-brand { margin-top: 40px; font-size: 58px; }
+  </style>
+</head>
+<body class="booklet">
+  <div class="opening">
+    <p class="cover-brand"><img src="../public/art/syphon-app-light.webp" width="640" height="640" alt="">Syphon</p>
+    <div class="cover-stage">
+      <h1><span class="front-lettering">Sample</span> <span class="cover-line"><span class="front-lettering">any patc</span><span class="back-letter">h</span></span></h1>
+      <div class="cover-rig">
+        <img class="cable" src="../public/art/cover-cable.webp" width="900" height="1200" alt="">
+        <span class="pour"><img src="../public/art/cover-pour.webp" width="160" height="195" alt=""></span>
+      </div>
+    </div>
+    <div class="pool-surface"></div>
+  </div>
+</body>
+</html>

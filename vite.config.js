@@ -47,6 +47,20 @@ function guidePage(format, steps) {
     .replace('<!-- guide steps -->', () => steps)
 }
 
+// Link previews repeat the title, description and canonical URL that each page declares.
+function shareCard(page, html) {
+  const patterns = {
+    title: /<title>\s*([^<]+?)\s*<\/title>/,
+    description: /<meta\s+name="description"\s+content="([^"]+)"/,
+    canonical: /<link\s+rel="canonical"\s+href="([^"]+)"/,
+  }
+  return readFileSync(new URL('share-card.html', shared), 'utf8').replace(/{{(\w+)}}/g, (_, field) => {
+    const value = html.match(patterns[field])?.[1]
+    if (!value) throw new Error(`${page} needs a ${field} for its share card`)
+    return value.replaceAll('"', '&quot;')
+  })
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   const base = env.VITE_BASE_PATH || '/syphon/'
@@ -59,8 +73,10 @@ export default defineConfig(({ mode }) => {
       transformIndexHtml: {
         order: 'pre',
         handler(html, { filename }) {
-          const guide = guides.get(relative(root, filename).split(sep).join('/'))
+          const page = relative(root, filename).split(sep).join('/')
+          const guide = guides.get(page)
           if (guide) html = guidePage(guide, html)
+          if (sitePages.includes(page)) html = html.replace('</head>', () => shareCard(page, html) + '</head>')
           html = html.replace('<!-- format directory -->', formatDirectory)
           if (html.includes('data-mac-download')) {
             const destination = existsSync(feed)
