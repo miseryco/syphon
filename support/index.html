@@ -32,17 +32,25 @@
           <ol>
             <li>Select the source name at the top of the window. Choose <strong>Plugin</strong> for an Audio Unit or VST3 instrument on Mac, or an AUv3 instrument on iPhone or iPad. Choose <strong>MIDI Device</strong> for hardware or <strong>Audio File</strong> for a recording.</li>
             <li>Load your sound. Under <strong>Notes</strong>, choose the keys to sample. For a plug-in or MIDI device, set the velocities you want. Use <strong>Preview</strong> to hear a processed note.</li>
-            <li>In <strong>Output</strong>, choose a format and select <strong>Generate</strong>. Use <strong>Show in Finder</strong> on Mac or <strong>Show in Files</strong> on iPhone and iPad. On iPhone and iPad, you can also use <strong>Share…</strong> to send or copy the result.</li>
+            <li>In <strong>Output</strong>, choose a format and select <strong>Generate</strong>. Use <strong>Show in Finder</strong> on Mac or <strong>Show in Files</strong> on iPhone and iPad. On iPhone and iPad, you can also use <strong>Share</strong> to send or copy the result.</li>
           </ol>
           <p>On Mac, Syphon saves to <strong>Music → Syphon</strong> by default. On iPhone and iPad, find <strong>Syphon → Exports</strong> under <strong>On My iPhone</strong> or <strong>On My iPad</strong> in Files. To change the default, open <strong>Settings → Files → Default output folder</strong>. To change it for one run, use <strong>Folder</strong> under <strong>Output</strong>.</p>
           <p>WAV, AIFF and FLAC give you individual samples. For SFZ or Decent Sampler, keep the <code>.sfz</code> or <code>.dspreset</code> file beside its <code>Samples</code> folder when you move the instrument. Find loading instructions for your sampler in the <a href="%BASE_URL%guides/">export format guides</a>.</p>
         </div>
       </section>
+      <section class="document-section" id="remap-notes" aria-labelledby="remap-title">
+        <h2 id="remap-title">Put a sound on another key</h2>
+        <div>
+          <p>Under <strong>Notes</strong>, select the notes you want to sample. Open <strong>Remap notes</strong> with the two horizontal arrows. Enter the note to record on the left and its key in the finished instrument on the right.</p>
+          <p>To put one sound on two keys, add two rows with the same note and different keys. Syphon records it once for each velocity, round and MIDI variation. Each key gets its own file in an SFZ set.</p>
+          <p>Each destination key can appear only once. A note with no row stays on its original key unless you assign that key to another sound. In that case Syphon skips the displaced note.</p>
+        </div>
+      </section>
       <section class="document-section" id="plugins" aria-labelledby="plugins-title">
         <h2 id="plugins-title">A plug-in is missing or silent</h2>
         <div>
-          <p>In the plug-in picker, choose <strong>Rescan</strong> after installing an instrument. On Mac, use <strong>Add VST3…</strong> for a VST3 you keep outside the usual plug-in folders. Some plug-ins are unavailable in the Mac App Store edition because of macOS sandbox restrictions.</p>
-          <p>If the instrument loads silently, choose <strong>Show Editor</strong>, select a patch and try <strong>Audition</strong>. If Audition works but Preview is silent, open <strong>Settings → General</strong>, set <strong>Plugin rendering mode</strong> to <strong>Realtime compatibility</strong> and try Preview again.</p>
+          <p>In the plug-in picker, choose <strong>Rescan</strong> after installing an instrument. On Mac, use <strong>Add VST3</strong> for a VST3 you keep outside the usual plug-in folders. Some plug-ins are unavailable in the Mac App Store edition because of macOS sandbox restrictions.</p>
+          <p>If the instrument loads silently, open its editor, choose a patch and wait for its samples to load. Try <strong>Preview</strong> again. If it’s still silent, open <strong>Settings → General</strong> and choose <strong>Realtime compatibility</strong> for plug-in rendering.</p>
           <p>Syphon skips silent takes during export. Check the note and velocity in the results if a sample is missing.</p>
         </div>
       </section>
@@ -50,8 +58,8 @@
         <h2 id="hardware-title">My hardware synth is silent</h2>
         <div>
           <p>Syphon sends notes over MIDI and records the audio coming back. Set <strong>MIDI destination</strong> and the channel your synth listens on. Route the synth’s audio output to your interface, or select its USB audio input if it provides one.</p>
-          <p>Choose that <strong>Audio input</strong> and the matching <strong>Input channels</strong>. Play a note on the synth and check the input meter. To grant recording permission, choose <strong>Allow Audio Input…</strong>. If access is off, use <strong>Open Privacy Settings</strong> on Mac or <strong>Open Settings</strong> on iPhone and iPad, then turn on microphone access for Syphon.</p>
-          <p>On iPhone and iPad, choose <strong>Bluetooth MIDI…</strong> in the <strong>MIDI destination</strong> menu to pair a Bluetooth MIDI instrument. Select an audio input for its sound as well.</p>
+          <p>Choose that <strong>Audio input</strong> and the matching <strong>Input channels</strong>. Play a note on the synth and check the input meter. To grant recording permission, choose <strong>Allow audio input</strong>. If access is off, use <strong>Open Privacy Settings</strong> on Mac or <strong>Open Settings</strong> on iPhone and iPad, then turn on microphone access for Syphon.</p>
+          <p>On iPhone and iPad, choose <strong>Bluetooth MIDI</strong> in the <strong>MIDI destination</strong> menu to pair a Bluetooth MIDI instrument. Select an audio input for its sound as well.</p>
         </div>
       </section>
       <section class="document-section" id="audio-file" aria-labelledby="file-title">
@@ -65,16 +73,17 @@
       <section class="document-section" id="unfinished-runs" aria-labelledby="runs-title">
         <h2 id="runs-title">Recover an interrupted capture</h2>
         <div>
-          <p>Choose <strong>Review…</strong> in the unfinished-run banner, or open <strong>Unfinished Runs</strong> in <strong>Settings</strong> (under <strong>General</strong> on Mac). If asked, load the original plug-in and patch, reconnect the hardware, or make the audio file available. <strong>Resume</strong> records the missing takes.</p>
-          <p>Use <strong>Export Partial…</strong> to save the takes you already have, or <strong>Discard</strong> to remove the temporary run. If every take was recorded before the interruption, choose <strong>Export</strong> to finish writing the instrument.</p>
+          <p>Open the set’s folder to find the samples Syphon has already saved. Keep the whole folder together until recording finishes. Some instrument files are built only at the end.</p>
+          <p>If you chose <strong>Stop</strong>, go to <strong>Output → Folder</strong>, choose the unfinished set itself and select <strong>Continue</strong>.</p>
+          <p>If recording stopped unexpectedly, reopen Syphon and reconnect the original device or drive. An active run continues from the first missing take when its source and folder are available. If you’re asked to enable an export format, turn it on in <strong>Settings → Files → Show in Format menu</strong>, then select <strong>Continue</strong>.</p>
         </div>
       </section>
       <section class="document-section" id="remove" aria-labelledby="remove-title">
         <h2 id="remove-title">Remove Syphon</h2>
         <div>
-          <p>On Mac, finish or discard any unfinished runs. If you activated a direct-download license, choose <strong>Syphon → Manage License… → Deactivate This Mac…</strong> to free the activation. Quit Syphon and move it from Applications to the Trash.</p>
+          <p>On Mac, finish any recordings you want to keep. If you activated a direct-download license, choose <strong>Syphon → Manage license → Deactivate this Mac</strong> to free the activation. Quit Syphon and move it from Applications to the Trash.</p>
           <p>To remove Mac presets and working files, use <strong>Go → Go to Folder…</strong> in Finder. For the direct edition, go to <code>~/Library/Application Support/Syphon</code>. For the Mac App Store edition, go to <code>~/Library/Containers/co.misery.Syphon</code>. Copy any presets you want to keep, then move the folder to the Trash. Exports in Music or other folders outside app storage stay where you saved them.</p>
-          <p>On iPhone and iPad, move any exports you want to keep out of Syphon’s folder in Files. Then touch and hold Syphon and choose <strong>Remove App → Delete App</strong>. This also removes the app’s local settings, presets and unfinished runs. <a href="https://support.apple.com/en-us/101550">Apple’s instructions for deleting apps</a>.</p>
+          <p>On iPhone and iPad, move any sets you want to keep out of Syphon’s folder in Files. Then touch and hold Syphon and choose <strong>Remove App → Delete App</strong>. This removes the app’s settings, presets and files still in its local folder. <a href="https://support.apple.com/en-us/101550">Apple’s instructions for deleting apps</a>.</p>
         </div>
       </section>
       <section class="document-section" id="contact" tabindex="-1" aria-labelledby="contact-title">

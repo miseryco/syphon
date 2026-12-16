@@ -24,7 +24,7 @@
       <header class="document-hero">
         <h1>Privacy policy</h1>
         <p>Syphon captures and processes sound on your Mac, iPhone or iPad. The app includes no ads, tracking or usage analytics.</p>
-        <time datetime="2026-11-30">Updated November 30, 2026</time>
+        <time datetime="2026-12-16">Updated December 16, 2026</time>
       </header>
       <section class="document-section" id="recordings" aria-labelledby="recordings-title">
         <h2 id="recordings-title">Your recordings and exports</h2>
@@ -44,8 +44,9 @@
       <section class="document-section" id="storage" aria-labelledby="storage-title">
         <h2 id="storage-title">What Syphon saves</h2>
         <div>
-          <p>Syphon saves preferences, presets and temporary runs on your device. The direct Mac edition stores presets and runs under <code>~/Library/Application Support/Syphon/</code>. The App Store editions keep them in the app’s private storage. A <code>.syphon</code> preset can remember note ranges, routing, the output folder and supported plug-in settings. It contains no audio recordings or sample libraries. You can delete individual presets in <strong>Settings → Presets</strong>.</p>
-          <p>The App Store editions keep a local copy of an imported audio file so Syphon can process it and recover unfinished work. While capturing, Syphon keeps temporary audio, source settings, file paths and a record of completed takes. After a full export, <strong>Done</strong> clears that run’s working files. You can resume or discard an interrupted or partially exported run in <a href="%BASE_URL%support/#unfinished-runs">Unfinished Runs</a>.</p>
+          <p>Syphon saves preferences and presets on your device. The direct Mac edition keeps presets under <code>~/Library/Application Support/Syphon/</code>. The App Store editions keep them in the app’s private storage. A <code>.syphon</code> preset can remember note ranges, routing, the output folder and supported plug-in settings. It contains no audio recordings or sample libraries. You can delete individual presets in <strong>Settings → Presets</strong>.</p>
+          <p>The App Store editions keep a local copy of an imported audio file for processing and recovery. During recording, Syphon saves playable samples in the output folder. A hidden <code>.syphon</code> folder inside the set holds working audio, source settings, file paths and a record of completed takes. Syphon saves the set’s location on your device so it can <a href="%BASE_URL%support/#unfinished-runs">continue an interrupted capture</a>.</p>
+          <p>Stopping a run keeps its working files with the set. If you share or sync an unfinished set, those files can go with it. Syphon removes the working files when the set is complete. Wait until then to share it.</p>
         </div>
       </section>
       <section class="document-section" id="licensing" aria-labelledby="licensing-title">
